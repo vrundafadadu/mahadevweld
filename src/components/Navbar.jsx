@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { COMPANY_INFO } from '../data/companyData';
 import { useModal } from '../context/ModalContext';
 import { 
-  Flame, Phone, MapPin, Menu, X, ChevronRight, ShieldCheck, Zap
+  Phone, MapPin, Menu, X, ChevronRight, ShieldCheck, Zap
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -98,34 +98,24 @@ export default function Navbar() {
           {/* Brand */}
           <Link
             href="/"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', textDecoration: 'none', minWidth: 0 }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              textDecoration: 'none',
+              minWidth: 0,
+              padding: '2px 0',
+            }}
+            aria-label="Mahadev Weld"
           >
-            <div style={{
-              width: '36px', height: '36px',
-              borderRadius: '8px',
-              background: 'linear-gradient(135deg, #ea580c, #c2410c)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 3px 10px rgba(234,88,12,0.3)',
-              flexShrink: 0
-            }}>
-              <Flame size={19} color="#fff" />
-            </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(1.3rem, 4vw, 1.55rem)',
-                fontWeight: 800,
-                lineHeight: 1,
-                color: '#0f172a',
-                letterSpacing: '0.5px',
-                whiteSpace: 'nowrap'
-              }}>
-                MAHADEV <span style={{ color: '#ea580c' }}>WELD</span>
-              </div>
-              <div className="navbar-brand-subtitle">
-                Demolition · Fabrication · Steel Works
-              </div>
-            </div>
+            <img
+              src="/images/mahadev-logo.jpeg"
+              alt="Mahadev Weld — Shed Structure & Fabrication"
+              className="navbar-brand-logo"
+              style={{
+                height: isScrolled ? '44px' : undefined,
+                transition: 'height 0.25s ease',
+              }}
+            />
           </Link>
 
           {/* Desktop Nav Links */}

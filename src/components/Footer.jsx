@@ -60,21 +60,22 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="footer-brand-col">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+            <Link href="/" style={{ display: 'inline-block', textDecoration: 'none', marginBottom: '0.85rem' }} aria-label="Mahadev Weld">
               <div style={{
-                width: '34px', height: '34px',
-                borderRadius: '7px',
-                background: 'linear-gradient(135deg, #ea580c, #c2410c)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 3px 10px rgba(234,88,12,0.4)',
-                flexShrink: 0
+                backgroundColor: '#ffffff',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.3)',
               }}>
-                <Flame size={18} color="#fff" />
+                <img
+                  src="/images/mahadev-logo.jpeg"
+                  alt="Mahadev Weld Logo"
+                  style={{ height: '42px', width: 'auto', display: 'block', objectFit: 'contain' }}
+                />
               </div>
-              <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 800, color: '#f1f5f9', letterSpacing: '0.5px' }}>
-                MAHADEV <span style={{ color: '#f97316' }}>WELD</span>
-              </div>
-            </div>
+            </Link>
             <p className="footer-brand-desc" style={{ fontSize: '0.83rem', lineHeight: '1.6', marginBottom: '0.5rem', color: '#64748b' }}>
               {COMPANY_INFO.description}
             </p>

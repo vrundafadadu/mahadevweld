@@ -344,12 +344,24 @@ h1, h2, h3, h4, h5, h6 {
   white-space: nowrap;
 }
 
+.navbar-brand-logo {
+  height: 52px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+}
+
 @media (max-width: 580px) {
   .nav-cta-desktop {
     display: none !important;
   }
   .navbar-brand-subtitle {
     display: none !important;
+  }
+  .navbar-brand-logo {
+    height: 42px !important;
+    max-width: 170px !important;
   }
 }
 

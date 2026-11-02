@@ -24,6 +24,8 @@ export const metadata = {
   ],
   icons: {
     icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.png',
   },
   openGraph: {
     title: 'Fabrication & Demolition Contractor Rajasthan | Mahadev Weld',
@@ -31,6 +33,14 @@ export const metadata = {
     url: 'https://www.mahadevweld.com',
     siteName: 'Mahadev Weld',
     type: 'website',
+    images: [
+      {
+        url: '/images/mahadev-logo.jpeg',
+        width: 1515,
+        height: 553,
+        alt: 'Mahadev Weld — Shed Structure & Fabrication',
+      },
+    ],
   },
 };
 
