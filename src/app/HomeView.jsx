@@ -2,1765 +2,1206 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { TESTIMONIALS } from '../data/companyData';
 import { useModal } from '../context/ModalContext';
+import { COMPANY_INFO } from '../data/companyData';
 import {
   Phone, Zap, CheckCircle2, ChevronDown, MapPin,
   ShieldCheck, Wrench, Factory, Warehouse, Compass,
-  Flame, Truck, ArrowRight, Star, Hammer,
-  ShieldAlert
+  Flame, Truck, ArrowRight, Hammer, AlertTriangle,
+  Building2, Layers, CheckSquare, Clock
 } from 'lucide-react';
 
 export default function HomeView() {
   const [openFaq, setOpenFaq] = useState(0);
   const { openQuote } = useModal();
 
-  const servicesTable = [
-    {
-      service: 'Demolition & dismantling',
-      covers: 'Controlled cutting and removal of steel structures',
-      used: 'Old factories, toll plazas, plant equipment',
-      icon: <Hammer size={18} color="#ea580c" />
-    },
-    {
-      service: 'PEB & industrial sheds',
-      covers: 'Columns, trusses, purlins, roof frames',
-      used: 'Warehouses, factories, godowns',
-      icon: <Warehouse size={18} color="#ea580c" />
-    },
-    {
-      service: 'Geodesic & steel domes',
-      covers: 'Roll-bent sections, precise pipe jointing',
-      used: 'Temples, atriums, commercial buildings',
-      icon: <Compass size={18} color="#ea580c" />
-    },
-    {
-      service: 'Welding',
-      covers: 'MIG, TIG and arc welding',
-      used: 'Beams, pipes, structural plates',
-      icon: <Flame size={18} color="#ea580c" />
-    },
-    {
-      service: 'Industrial fabrication',
-      covers: 'Platforms, hoppers, silos, conveyor frames',
-      used: 'Plants, mills, processing units',
-      icon: <Factory size={18} color="#ea580c" />
-    },
-    {
-      service: 'On-site service',
-      covers: 'Mobile welding crews and erection',
-      used: 'Remote sites, emergency repairs',
-      icon: <Truck size={18} color="#ea580c" />
-    }
-  ];
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? -1 : index);
+  };
 
-  const serviceCapabilities = [
+  const faqItems = [
     {
-      title: 'Steel Structure Dismantling Contractor',
-      desc: 'Old steel buildings cannot simply be pulled down. Our team plans each cut, supports the load with slings, and removes members in a safe sequence using oxy-fuel and plasma cutting. We clear factory buildings, old sheds and heavy plant equipment, and hand the site back ready for the next stage.',
-      items: [
-        'Factory and industrial building clearing',
-        'Steel structure oxy and plasma cutting',
-        'Toll plaza structural dismantling'
-      ],
-      icon: <Hammer size={22} color="#ea580c" />,
-      badge: 'Controlled Dismantling'
+      q: 'Which areas do you serve?',
+      a: 'Our workshop is at Khudala on the Bali–Falna road in Pali district. As a fabrication and demolition contractor in Rajasthan, we regularly work in Pali, Falna, Jodhpur, Udaipur, Rajsamand, Sirohi and Abu Road, and we take projects in neighbouring states too.'
     },
     {
-      title: 'PEB Shed Manufacturer in Rajasthan',
-      desc: 'We design, fabricate and erect pre-engineered building (PEB) sheds for factories, warehouses and storage yards. Columns, heavy trusses and purlins are built to handle Rajasthan’s strong winds and heat, so the shed stays stable season after season.',
-      icon: <Warehouse size={22} color="#ea580c" />,
-      badge: 'Clear Span Sheds'
+      q: 'What kinds of industrial sheds do you fabricate?',
+      a: 'We build factory and warehouse roof sheds, pre-engineered building structures, storage sheds and agricultural sheds. Each one is planned around its use, so share your span, height and purpose, and we will suggest a practical design.'
     },
     {
-      title: 'Geodesic Dome Manufacturer in India',
-      desc: 'Domes need accuracy that ordinary fabrication does not. We roll-bend steel sections on CNC benders and join them with careful pipe jointing to form geodesic and spherical frames. Our domes are used for temple roofs, commercial atriums and architectural skylights.',
-      icon: <Compass size={22} color="#ea580c" />,
-      badge: 'CNC Precision Curves'
+      q: 'What decides the cost of a PEB shed?',
+      a: 'Span, height, crane load, roofing type, steel sections and site conditions all affect the price, so one rate per square foot can mislead. A PEB shed manufacturer in Rajasthan can quote accurately only after seeing your drawings or site, so send us the details and we will prepare an accurate estimate.'
     },
     {
-      title: 'Industrial Welding Services',
-      desc: 'Strong joints decide whether a structure lasts. Our certified welders work with MIG, TIG and shielded metal arc processes on beams, pipes and thick plates, including bevelling and high-pressure pipe work.',
-      icon: <Flame size={22} color="#ea580c" />,
-      badge: 'MIG / TIG / ARC'
+      q: 'How do you dismantle an old steel structure safely?',
+      a: 'As a steel structure dismantling contractor, we begin with a site visit and plan every cut. Slings support the load, members are cut with oxy-fuel or plasma torches and lowered in sequence, and hot-work permits and fire-watch are followed. The site is handed back clear.'
     },
     {
-      title: 'Heavy Industrial Fabrication Works',
-      desc: 'Plants need steel that carries real loads every day. We build machinery base frames, pipe racks, walkways, catwalks, handrails, storage silos, hoppers and conveyor frames, made to your drawings.',
-      icon: <Factory size={22} color="#ea580c" />,
-      badge: 'Plant Steelwork'
+      q: 'Can your welders come to our site?',
+      a: 'Yes. Our on-site welding service sends mobile crews with their own generators and MIG, TIG and arc welding machines, so work can continue at remote sites and construction projects. We also attend emergency repairs where the structure cannot be moved.'
     },
     {
-      title: 'Toll Plaza Demolition Contractor',
-      desc: 'Toll plazas are among our most frequent jobs. We dismantle old canopies and booths, and also fabricate new canopy steelwork, booth framing and height barrier gantries. Our experience here is what many highway project managers call us for first.',
-      icon: <ShieldAlert size={22} color="#ea580c" />,
-      badge: 'Live Highway Operations'
-    },
-    {
-      title: 'Structural Steel Fabrication & Custom Steelwork',
-      desc: 'Not every project is industrial. We also make commercial gates, rolling shutters, spiral and straight staircases, heavy railings and decorative facade screens, all finished to match the building.',
-      icon: <Wrench size={22} color="#ea580c" />,
-      badge: 'Architectural & Custom'
-    },
-    {
-      title: 'On-Site Welding Service & Installation',
-      desc: 'When the structure cannot come to the workshop, we go to it. Our mobile units carry their own generator and welding machines, so work continues on remote highways and construction sites. We also handle high-altitude erection and emergency repairs.',
-      icon: <Truck size={22} color="#ea580c" />,
-      badge: '24×7 Mobile Vans'
-    }
-  ];
-
-  const tollPlazaSteps = [
-    {
-      number: '01',
-      step: 'Load Relief & Crane Slinging',
-      happens: '50-ton crane slings support the main trusses before any cutting',
-      matters: 'Prevents sudden movement or collapse'
-    },
-    {
-      number: '02',
-      step: 'Phased Single-Lane Containment',
-      happens: 'Traffic is diverted in phases with overhead debris shields',
-      matters: 'Keeps the highway open and safe'
-    },
-    {
-      number: '03',
-      step: 'Oxy-Plasma Steel Sectioning',
-      happens: 'Members are cut and lowered under crane control',
-      matters: 'Fast, clean and controlled removal'
-    },
-    {
-      number: '04',
-      step: '48-Hour Highway Clearance',
-      happens: 'Gantry removed and the road cleared',
-      matters: 'Minimal disruption for commuters'
-    }
-  ];
-
-  const equipmentList = [
-    {
-      equipment: '60 kVA mobile diesel generator vans',
-      purpose: 'Power for welding and cutting at remote sites',
-      badge: 'Autonomous Power'
-    },
-    {
-      equipment: 'Hydraulic shears and cutters',
-      purpose: 'Fast deconstruction of heavy beams',
-      badge: 'Demolition Rig'
-    },
-    {
-      equipment: 'MIG, TIG and arc welding machines',
-      purpose: 'Deep, reliable weld joints',
-      badge: 'Multi-Process'
-    },
-    {
-      equipment: '50-ton crane slings and rigging gear',
-      purpose: 'Lifting and placing trusses at height',
-      badge: 'Heavy Rigging'
-    },
-    {
-      equipment: 'CNC hydraulic pipe and profile benders',
-      purpose: 'Accurate curves for domes and arches',
-      badge: 'CNC Precision'
-    },
-    {
-      equipment: 'Oxygen-acetylene and plasma torches',
-      purpose: 'Cutting steel plates up to 100 mm thick',
-      badge: 'Thermal Slice'
-    }
-  ];
-
-  const regionalAreas = [
-    {
-      area: 'Pali & Falna',
-      task: 'Workshop base, factory sheds, industrial fabrication',
-      badge: 'HQ Base · Rapid Deployment'
-    },
-    {
-      area: 'Bali & Sumerpur',
-      task: 'Warehouse sheds and agricultural steel',
-      badge: 'Agri & Industrial'
-    },
-    {
-      area: 'Jodhpur Highway',
-      task: 'Toll plazas and commercial domes',
-      badge: 'NH-62 Corridors'
-    },
-    {
-      area: 'Udaipur & Rajsamand',
-      task: 'Processing plants and crane gantry erection',
-      badge: 'Processing Plants'
-    },
-    {
-      area: 'Sirohi & Abu Road',
-      task: 'Highway expansion, canopy dismantling, bridge steelwork',
-      badge: 'Highway & Infrastructure'
-    }
-  ];
-
-  const projects = [
-    {
-      title: 'Toll Plaza Demolition & Canopy Project, Pali–Sirohi Highway',
-      desc: 'We dismantled an old six-lane toll canopy and then built new structural steel in its place. The work finished in 48 hours with no stoppage of traffic.',
-      tag: 'Toll Plaza Demolition & Erection',
-      image: '/images/toll_plaza_work.jpg',
-      stat: '48 Hours Live Highway Execution'
-    },
-    {
-      title: '45M Span Industrial Shed Fabrication, Falna',
-      desc: 'A pillar-free storage shed with heavy-duty lattice trusses, built for high wind resistance and long service life.',
-      tag: 'Industrial PEB Shed',
-      image: '/images/structural_shed.jpg',
-      stat: '45-Metre Pillar-Free Span'
-    },
-    {
-      title: 'Steel Dome Fabrication Project, Jodhpur',
-      desc: 'An 18-metre geodesic dome for a commercial complex, with CNC-bent sections and careful pipe jointing.',
-      tag: 'Geodesic Steel Dome',
-      image: '/images/dome_fabrication.jpg',
-      stat: '18M Geodesic Diameter'
-    }
-  ];
-
-  const faqs = [
-    {
-      q: 'Where is Mahadev Weld located and which areas do you serve?',
-      a: 'Our workshop is at Bali Falna Road, near Devshri Hotel, Santosh Dhaba, Khudala 306116. We serve Pali, Jodhpur, Udaipur, Sirohi, Rajsamand and the rest of Rajasthan, and take projects in neighbouring states too.'
-    },
-    {
-      q: 'Are you a toll plaza demolition contractor?',
-      a: 'Yes. We dismantle old canopies and booths, and we also fabricate new canopy trusses, booth framing and barrier gantries.'
-    },
-    {
-      q: 'What types of industrial sheds do you build?',
-      a: 'We build PEB sheds, factory roofs, warehouse frames and long-span storage sheds with heavy trusses and purlins.'
-    },
-    {
-      q: 'Can your team come to our site for welding and demolition?',
-      a: 'Yes. Our mobile crews bring their own generators and welding machines to your location.'
-    },
-    {
-      q: 'How do I get a quote?',
-      a: 'Call us or send your drawings and requirements. We usually visit the site, check the scope and then share a detailed estimate.'
+      q: 'Do you make steel domes, and how large can they be?',
+      a: 'Yes. Our steel dome fabrication uses CNC-bent sections and careful pipe jointing to build geodesic and spherical frames, including an 18-metre dome in Jodhpur. Share your diameter and intended use, and we will advise on the design.'
     }
   ];
 
   return (
-    <div style={{ backgroundColor: '#f8fafc', color: '#0f172a' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', overflowX: 'hidden' }}>
 
-      {/* ══════════════════════════════════════
-          1. HERO SECTION (DYNAMIC SPLIT SHOWCASE)
-      ══════════════════════════════════════ */}
+      {/* ============================================================
+         1. HERO SECTION
+         ============================================================ */}
       <section style={{
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e2e8f0',
-        position: 'relative',
-        overflow: 'hidden',
-        padding: '3.5rem 0 4rem 0'
+        background: 'radial-gradient(ellipse 90% 60% at 50% -10%, rgba(234,88,12,0.08) 0%, rgba(248,250,252,0.95) 60%, #ffffff 100%)',
+        padding: '3.5rem 0 3.5rem 0',
+        borderBottom: '1px solid #f1f5f9',
+        position: 'relative'
       }}>
-        {/* Subtle background industrial grid pattern */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: 'radial-gradient(#e2e8f0 1.2px, transparent 1.2px)',
-          backgroundSize: '24px 24px',
-          opacity: 0.55,
-          pointerEvents: 'none'
-        }} />
-
-        <div className="container" style={{ position: 'relative' }}>
+        <div className="container">
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '3rem',
             alignItems: 'center'
           }}>
-
-            {/* Left Column: Heading & Text */}
+            {/* Left Column: Heading & Content */}
             <div>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                backgroundColor: '#fff7ed',
-                border: '1px solid #fed7aa',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '9999px',
-                color: '#ea580c',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                letterSpacing: '1px',
-                marginBottom: '1.25rem'
-              }}>
-                <MapPin size={13} color="#ea580c" />
-                <span>Khudala, Pali District, Rajasthan</span>
-              </div>
 
+
+              {/* H1 Tag */}
               <h1 style={{
                 fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2.2rem, 4.5vw, 3.5rem)',
+                fontSize: 'clamp(2.1rem, 4.2vw, 3.2rem)',
                 fontWeight: 800,
-                lineHeight: 1.1,
                 color: '#0f172a',
-                marginBottom: '1rem',
-                letterSpacing: '0.3px'
+                lineHeight: 1.15,
+                marginBottom: '1.25rem',
+                letterSpacing: '-0.5px'
               }}>
-                Fabrication and Demolition <span style={{ color: '#ea580c' }}>Contractor in Rajasthan</span>
+                Fabrication and Demolition Contractor in Rajasthan
               </h1>
 
-              <div style={{
-                width: '56px',
-                height: '4px',
-                background: 'linear-gradient(90deg, #ea580c, #f97316)',
-                borderRadius: '2px',
-                marginBottom: '1.4rem'
-              }} />
-
+              {/* Hero Prose */}
               <p style={{
                 fontSize: '1.05rem',
-                lineHeight: '1.75',
-                color: '#334155',
-                marginBottom: '1.85rem'
+                color: '#475569',
+                lineHeight: 1.75,
+                marginBottom: '1.75rem'
               }}>
-                Mahadev Weld is a fabrication and demolition contractor in Rajasthan, working from our own workshop at Khudala, on the Bali–Falna road in Pali district. For over 15 years we have taken on jobs that many contractors avoid: dismantling toll plaza canopies above live highway lanes, raising wide-span industrial sheds, and bending steel into geodesic domes. As a steel fabrication company with our own crews, machines and power backup, we handle a project from drawing to installation, so you deal with one team instead of three.
+                Mahadev Weld is a fabrication and demolition contractor in Rajasthan with over 15 years of experience in heavy steel work. From our own workshop on the Bali–Falna road in Khudala, Pali district, we build industrial sheds, shape steel domes, carry out welding and dismantle old steel structures. As a steel fabrication company with in-house crews and machinery, we take your project from drawing to installation, so you deal with one team instead of several.
               </p>
 
-              {/* Action Buttons */}
-              <div className="hero-cta-group" style={{ marginBottom: '1.75rem' }}>
+              {/* CTA Buttons */}
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
                 <button
                   onClick={openQuote}
                   className="btn-primary"
-                  style={{ padding: '0.85rem 1.85rem', fontSize: '1rem' }}
+                  style={{ padding: '0.75rem 1.6rem', fontSize: '0.98rem' }}
                 >
                   <Zap size={16} />
-                  <span>Request a Quote</span>
+                  <span>Request a Free Quote</span>
                 </button>
                 <a
-                  href="tel:+917665125621"
+                  href={`tel:${COMPANY_INFO.contact.phonePrimary}`}
                   className="btn-outline"
-                  style={{ padding: '0.85rem 1.5rem', fontSize: '1rem' }}
+                  style={{ padding: '0.75rem 1.4rem', fontSize: '0.98rem' }}
                 >
-                  <Phone size={15} color="#ea580c" />
-                  <span>Call: +91 76651 25621</span>
-                </a>
-                <a
-                  href="tel:+917073739837"
-                  className="btn-outline"
-                  style={{ padding: '0.85rem 1.5rem', fontSize: '1rem' }}
-                >
-                  <Phone size={15} color="#0284c7" />
-                  <span>Call: +91 70737 39837</span>
+                  <Phone size={16} color="#ea580c" />
+                  <span>{COMPANY_INFO.contact.phonePrimary}</span>
                 </a>
               </div>
 
-              {/* Highlights */}
+              {/* Quick Trust Badges */}
               <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '1.25rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid #f1f5f9',
-                fontSize: '0.85rem',
-                color: '#64748b',
-                fontWeight: 600
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
+                gap: '0.75rem',
+                borderTop: '1px solid #e2e8f0',
+                paddingTop: '1.25rem'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={15} color="#ea580c" />
-                  <span>15+ Years Experience</span>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: 800, color: '#ea580c' }}>15+ Years</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>Field Experience</div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={15} color="#ea580c" />
-                  <span>In-House Crews & Machinery</span>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>60 kVA</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>Mobile Power Vans</div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <CheckCircle2 size={15} color="#ea580c" />
-                  <span>Drawing to Installation</span>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>In-House</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>Crews & Equipment</div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Visual Industrial Showcase Card */}
+            {/* Right Column: Visual Workshop Card */}
             <div>
               <div style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
                 borderRadius: '16px',
                 overflow: 'hidden',
-                boxShadow: '0 16px 40px rgba(15,23,42,0.10)',
-                position: 'relative'
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 12px 32px rgba(15,23,42,0.1)',
+                backgroundColor: '#ffffff'
               }}>
-                <div style={{ position: 'relative', height: '260px', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '340px' }}>
                   <img
-                    src="/images/toll_plaza_work.jpg"
-                    alt="Toll Plaza Demolition & Canopy Steelwork"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    src="/images/hero_welding.jpg"
+                    alt="Fabrication and Demolition Contractor in Rajasthan — Mahadev Weld"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   />
                   <div style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(180deg, transparent 35%, rgba(15,23,42,0.85) 100%)'
+                    background: 'linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.85) 100%)'
                   }} />
-                  <span style={{
-                    position: 'absolute',
-                    top: '1rem',
-                    left: '1rem',
-                    backgroundColor: '#ea580c',
-                    color: '#ffffff',
-                    padding: '0.3rem 0.75rem',
-                    borderRadius: '4px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.8px',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
-                  }}>
-                    ● Live Site Operations
-                  </span>
-                  <div style={{ position: 'absolute', bottom: '1rem', left: '1.25rem', right: '1.25rem' }}>
-                    <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.15rem', fontFamily: 'var(--font-heading)' }}>
-                      Toll Plaza Demolition & High-Span Canopy
-                    </div>
-                    <div style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', marginTop: '2px' }}>
-                      Fast-track execution over operational highway corridors in Rajasthan
+                  <div style={{ position: 'absolute', bottom: '1.25rem', left: '1.25rem', right: '1.25rem' }}>
+                    <div style={{
+                      backgroundColor: 'rgba(255,255,255,0.95)',
+                      backdropFilter: 'blur(8px)',
+                      borderRadius: '10px',
+                      padding: '0.85rem 1.1rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem'
+                    }}>
+                      <MapPin size={18} color="#ea580c" style={{ flexShrink: 0 }} />
+                      <div>
+                        <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.92rem', color: '#0f172a' }}>
+                          Workshop & Fabrication Yard
+                        </div>
+                        <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                          Bali–Falna Road, Near Devshri Hotel, Santosh Dhaba, Khudala 306116 (Pali)
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                {/* 3 Metric Badges */}
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  backgroundColor: '#f8fafc',
-                  borderTop: '1px solid #e2e8f0',
-                  borderBottom: '1px solid #e2e8f0'
-                }}>
-                  {[
-                    { val: '15+', label: 'Years Serving' },
-                    { val: '48h', label: 'Toll Clearance' },
-                    { val: '100%', label: 'In-House Crew' }
-                  ].map((stat, i) => (
-                    <div key={i} style={{
-                      textAlign: 'center',
-                      padding: '1rem 0.5rem',
-                      borderRight: i < 2 ? '1px solid #e2e8f0' : 'none'
-                    }}>
-                      <div style={{
-                        fontFamily: 'var(--font-heading)',
-                        fontSize: '1.45rem',
-                        fontWeight: 800,
-                        color: '#ea580c',
-                        lineHeight: 1
-                      }}>
-                        {stat.val}
-                      </div>
-                      <div style={{
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        color: '#64748b',
-                        textTransform: 'uppercase',
-                        marginTop: '0.35rem',
-                        letterSpacing: '0.4px'
-                      }}>
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Card Location Strip */}
                 <div style={{
                   padding: '1rem 1.25rem',
                   display: 'flex',
+                  justifyContent: 'space-between',
                   alignItems: 'center',
+                  flexWrap: 'wrap',
                   gap: '0.5rem',
-                  fontSize: '0.85rem',
-                  color: '#475569',
-                  backgroundColor: '#ffffff'
+                  backgroundColor: '#f8fafc',
+                  borderTop: '1px solid #f1f5f9'
                 }}>
-                  <MapPin size={16} color="#ea580c" style={{ flexShrink: 0 }} />
-                  <span>Workshop: Bali–Falna Road, near Devshri Hotel, Santosh Dhaba, Khudala 306116</span>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
+                    <ShieldCheck size={16} color="#16a34a" />
+                    <span>Complete Erection & Safety Rigging</span>
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', fontWeight: 600, color: '#ea580c' }}>
+                    <Clock size={15} />
+                    <span>On-Site Delivery Across Rajasthan</span>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Badges beneath card */}
+      {/* ============================================================
+         2. STEEL FABRICATION COMPANY FOR FACTORIES & SITES
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Factory size={13} />
+              Fabrication Excellence
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              Steel Fabrication Company for Factories, Warehouses and Commercial Sites
+            </h2>
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Every fabrication job starts with a site visit and a clear scope of work. We study your drawings, confirm loads and dimensions, then cut, bend and weld the steel in our workshop before it goes to site for erection. Our work covers factories, warehouses, processing units and commercial buildings. When a project needs architectural finishing, we also make gates, rolling shutters, staircases, railings and facade screens.
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
+          }}>
+            {/* H3: Structural Steel Fabrication */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              transition: 'all 0.2s ease',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}>
+              <div>
+                <div style={{
+                  width: '42px', height: '42px',
+                  borderRadius: '9px',
+                  backgroundColor: '#fff7ed',
+                  border: '1px solid #fed7aa',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.25rem'
+                }}>
+                  <Layers size={22} color="#ea580c" />
+                </div>
+                <h3 style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.3rem',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  marginBottom: '0.85rem'
+                }}>
+                  Structural Steel Fabrication
+                </h3>
+                <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                  Our structural steel fabrication covers beams, columns, trusses, purlins and roof frames, made from quality sections including Tata Steel sections. We keep a close watch on alignment in the workshop, so the frame fits cleanly when it reaches your site.
+                </p>
+              </div>
+              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-slate">Tata Steel Sections</span>
+                <span className="tech-badge tech-badge-flame">Heavy Trusses</span>
+                <span className="tech-badge tech-badge-slate">Columns & Beams</span>
+              </div>
+            </div>
+
+            {/* H3: Heavy Industrial Fabrication for Plants and Mills */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              transition: 'all 0.2s ease',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}>
+              <div>
+                <div style={{
+                  width: '42px', height: '42px',
+                  borderRadius: '9px',
+                  backgroundColor: '#fff7ed',
+                  border: '1px solid #fed7aa',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.25rem'
+                }}>
+                  <Factory size={22} color="#ea580c" />
+                </div>
+                <h3 style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.3rem',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  marginBottom: '0.85rem'
+                }}>
+                  Heavy Industrial Fabrication for Plants and Mills
+                </h3>
+                <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                  Plants need steel that carries real loads every day. Our heavy industrial fabrication includes machinery base frames, pipe racks, walkways, catwalks, handrails, storage silos, hoppers and conveyor frames, all made to your drawings. Our oxy-acetylene and plasma torches cut steel plates up to 100 mm thick.
+                </p>
+              </div>
+              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-slate">Base Frames & Racks</span>
+                <span className="tech-badge tech-badge-flame">Plates up to 100mm</span>
+                <span className="tech-badge tech-badge-slate">Silos & Hoppers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+         3. PEB SHED MANUFACTURER IN RAJASTHAN
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #f1f5f9', borderBottom: '1px solid #f1f5f9' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Warehouse size={13} />
+              Engineered Buildings
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              PEB Shed Manufacturer in Rajasthan
+            </h2>
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              As a PEB shed manufacturer in Rajasthan, we design, fabricate and erect pre-engineered building sheds for factories, warehouses and storage yards. Columns, heavy trusses and purlins are built to handle the region's strong winds and heat, so the shed stays stable season after season.
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
+          }}>
+            {/* H3: Industrial Shed Fabrication for Warehouses and Factories */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+            }}>
               <div style={{
-                display: 'flex',
-                gap: '0.65rem',
-                marginTop: '1rem',
-                flexWrap: 'wrap'
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
               }}>
+                <Warehouse size={22} color="#0284c7" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                Industrial Shed Fabrication for Warehouses and Factories
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+                Good industrial shed fabrication begins with the right frame. A shed for a stone processing unit has different needs than one for grain or textile storage, so we plan the structure around what you will store or produce. We build factory and warehouse roof sheds, agricultural and storage sheds, and pillar-free clear-span structures.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 {[
-                  { icon: <ShieldCheck size={14} color="#16a34a" />, text: 'IS 4014 Demolition Safety', bg: '#f0fdf4', border: '#bbf7d0', color: '#15803d' },
-                  { icon: <Factory size={14} color="#0284c7" />, text: 'Heavy PEB Sheds', bg: '#eff6ff', border: '#bfdbfe', color: '#1d4ed8' },
-                  { icon: <Compass size={14} color="#ea580c" />, text: 'Geodesic Domes', bg: '#fff7ed', border: '#fed7aa', color: '#c2410c' }
-                ].map((b, i) => (
-                  <div key={i} style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    background: b.bg,
-                    border: `1px solid ${b.border}`,
-                    color: b.color,
-                    padding: '0.35rem 0.8rem',
-                    borderRadius: '6px',
-                    fontSize: '0.78rem',
-                    fontWeight: 700
-                  }}>
-                    {b.icon}
-                    <span>{b.text}</span>
+                  'Factory and warehouse roof sheds',
+                  'Agricultural & grain storage sheds',
+                  'Pillar-free clear-span structures'
+                ].map((item, idx) => (
+                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#334155', fontWeight: 600 }}>
+                    <CheckCircle2 size={16} color="#16a34a" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          2. CORE SERVICES OVERVIEW TABLE & MATRIX
-      ══════════════════════════════════════ */}
-      <section style={{ padding: '4.5rem 0 4rem 0', backgroundColor: '#f8fafc' }}>
-        <div className="container">
-          <div style={{ maxWidth: '800px', marginBottom: '2.25rem' }}>
-            <span className="section-pill" style={{ marginBottom: '0.6rem', display: 'inline-flex' }}>
-              Scope of Capabilities
-            </span>
-            <h2 style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-              fontWeight: 800,
-              color: '#0f172a',
-              lineHeight: 1.15,
-              marginBottom: '0.75rem'
+            {/* H3: What We Confirm Before We Start Fabrication */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
             }}>
-              Steel Fabrication Company for Industrial Sheds, Domes & Demolition
-            </h2>
-            <p style={{
-              color: '#475569',
-              fontSize: '1.02rem',
-              lineHeight: '1.7'
-            }}>
-              Every project starts with a site visit and a clear scope of work. Whether it is a factory roof in Falna or a canopy on a national highway, we plan around what the structure actually needs. Here is a quick look at what we do.
-            </p>
-          </div>
-
-          {/* Precision Engineering Matrix Table */}
-          <div style={{
-            background: '#ffffff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 6px 24px rgba(15,23,42,0.05)',
-            overflow: 'hidden'
-          }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left',
-                minWidth: '680px'
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#fff7ed',
+                border: '1px solid #fed7aa',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
               }}>
-                <thead>
-                  <tr style={{
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    borderBottom: '3px solid #ea580c'
-                  }}>
-                    <th style={{
-                      padding: '1.15rem 1.4rem',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1rem',
-                      fontWeight: 800,
-                      width: '28%',
-                      letterSpacing: '0.5px'
-                    }}>
-                      Service
-                    </th>
-                    <th style={{
-                      padding: '1.15rem 1.4rem',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1rem',
-                      fontWeight: 800,
-                      width: '40%',
-                      letterSpacing: '0.5px'
-                    }}>
-                      What it covers
-                    </th>
-                    <th style={{
-                      padding: '1.15rem 1.4rem',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1rem',
-                      fontWeight: 800,
-                      width: '32%',
-                      letterSpacing: '0.5px'
-                    }}>
-                      Where it is used
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {servicesTable.map((row, i) => (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom: i < servicesTable.length - 1 ? '1px solid #f1f5f9' : 'none',
-                        backgroundColor: i % 2 === 0 ? '#ffffff' : '#fafafa',
-                        transition: 'background-color 0.2s ease'
-                      }}
-                      onMouseEnter={e => e.currentTarget.style.backgroundColor = '#fff7ed'}
-                      onMouseLeave={e => e.currentTarget.style.backgroundColor = (i % 2 === 0 ? '#ffffff' : '#fafafa')}
-                    >
-                      <td style={{
-                        padding: '1.15rem 1.4rem',
-                        fontWeight: 700,
-                        color: '#0f172a',
-                        fontSize: '0.96rem',
-                        fontFamily: 'var(--font-heading)'
-                      }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                          <span style={{
-                            width: '32px',
-                            height: '32px',
-                            borderRadius: '6px',
-                            backgroundColor: '#fff7ed',
-                            border: '1px solid #fed7aa',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0
-                          }}>
-                            {row.icon}
-                          </span>
-                          <span style={{ fontSize: '1rem' }}>{row.service}</span>
-                        </div>
-                      </td>
-                      <td style={{
-                        padding: '1.15rem 1.4rem',
-                        color: '#334155',
-                        fontSize: '0.92rem',
-                        lineHeight: '1.55'
-                      }}>
-                        {row.covers}
-                      </td>
-                      <td style={{
-                        padding: '1.15rem 1.4rem',
-                        color: '#475569',
-                        fontSize: '0.9rem'
-                      }}>
-                        <span style={{
-                          display: 'inline-block',
-                          backgroundColor: '#f1f5f9',
-                          border: '1px solid #e2e8f0',
-                          borderRadius: '6px',
-                          padding: '0.35rem 0.75rem',
-                          fontSize: '0.82rem',
-                          fontWeight: 600,
-                          color: '#1e293b'
-                        }}>
-                          {row.used}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          3. 8 DETAILED SPECIALIZED CAPABILITIES
-      ══════════════════════════════════════ */}
-      <section style={{
-        padding: '4.5rem 0',
-        backgroundColor: '#ffffff',
-        borderTop: '1px solid #e2e8f0',
-        borderBottom: '1px solid #e2e8f0'
-      }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem auto' }}>
-            <span className="section-pill">Our Core Expertise</span>
-            <h2 style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-              fontWeight: 800,
-              color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15
-            }}>
-              Industrial Execution & Steel Fabrication
-            </h2>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.5rem'
-          }}>
-            {serviceCapabilities.map((item, idx) => (
-              <div
-                key={idx}
-                className="clean-card"
-                style={{
-                  padding: '1.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  borderRadius: '14px',
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 2px 10px rgba(15,23,42,0.04)',
-                  transition: 'all 0.25s ease'
-                }}
-              >
-                <div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-start',
-                    marginBottom: '1rem',
-                    gap: '0.75rem'
-                  }}>
-                    <div style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '10px',
-                      backgroundColor: '#fff7ed',
-                      border: '1px solid #fed7aa',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      {item.icon}
-                    </div>
-                    <span style={{
-                      backgroundColor: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      color: '#ea580c',
-                      padding: '0.2rem 0.6rem',
-                      borderRadius: '4px',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.5px'
-                    }}>
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <h3 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.25rem',
-                    fontWeight: 800,
-                    color: '#0f172a',
-                    lineHeight: 1.25,
-                    marginBottom: '0.75rem'
-                  }}>
-                    {item.title}
-                  </h3>
-
-                  <p style={{
-                    color: '#475569',
-                    fontSize: '0.92rem',
-                    lineHeight: '1.65',
-                    marginBottom: item.items ? '1.15rem' : '0'
-                  }}>
-                    {item.desc}
-                  </p>
-
-                  {item.items && (
-                    <div style={{
-                      backgroundColor: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '8px',
-                      padding: '0.85rem 1rem'
-                    }}>
-                      <ul style={{
-                        listStyle: 'none',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '0.45rem'
-                      }}>
-                        {item.items.map((sub, sIdx) => (
-                          <li key={sIdx} style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            color: '#1e293b',
-                            fontSize: '0.86rem',
-                            fontWeight: 600
-                          }}>
-                            <CheckCircle2 size={14} color="#ea580c" style={{ flexShrink: 0 }} />
-                            <span>{sub}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
+                <CheckSquare size={22} color="#ea580c" />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          4. TOLL PLAZA DEMOLITION CONTRACTOR (4-STAGE PROCESS)
-      ══════════════════════════════════════ */}
-      <section style={{
-        padding: '4.5rem 0',
-        backgroundColor: '#0f172a',
-        color: '#f8fafc',
-        position: 'relative'
-      }}>
-        <div className="container">
-          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              color: '#fb923c',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '1.5px',
-              fontFamily: 'var(--font-heading)',
-              marginBottom: '0.5rem'
-            }}>
-              <ShieldAlert size={14} />
-              Highway Engineering Execution
-            </span>
-            <h2 style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-              fontWeight: 800,
-              color: '#ffffff',
-              lineHeight: 1.15,
-              marginBottom: '0.85rem'
-            }}>
-              Toll Plaza Demolition Contractor for Highway Projects
-            </h2>
-            <p style={{
-              color: '#cbd5e1',
-              fontSize: '1.02rem',
-              lineHeight: '1.7'
-            }}>
-              Removing a steel canopy over operating lanes leaves no room for error. The trusses are heavy, traffic keeps moving, and the timeline is tight. We follow the same four-stage process on every highway job.
-            </p>
-          </div>
-
-          {/* Stepped Process Cards Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '1.25rem',
-            marginBottom: '2.5rem'
-          }}>
-            {tollPlazaSteps.map((stepItem, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: '#1e293b',
-                  border: '1px solid #334155',
-                  borderRadius: '12px',
-                  padding: '1.5rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
-              >
-                <div style={{
-                  position: 'absolute',
-                  top: '0.75rem',
-                  right: '1rem',
-                  fontSize: '2.2rem',
-                  fontFamily: 'var(--font-display)',
-                  color: 'rgba(234,88,12,0.18)',
-                  lineHeight: 1
-                }}>
-                  {stepItem.number}
-                </div>
-
-                <div>
-                  <span style={{
-                    display: 'inline-block',
-                    backgroundColor: '#ea580c',
-                    color: '#ffffff',
-                    padding: '0.2rem 0.55rem',
-                    borderRadius: '4px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    marginBottom: '0.75rem'
-                  }}>
-                    Stage {stepItem.number}
-                  </span>
-
-                  <h3 style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.18rem',
-                    fontWeight: 800,
-                    color: '#ffffff',
-                    lineHeight: 1.25,
-                    marginBottom: '0.75rem'
-                  }}>
-                    {stepItem.step}
-                  </h3>
-
-                  <div style={{ marginBottom: '1rem' }}>
-                    <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: '#94a3b8', fontWeight: 700, letterSpacing: '0.5px', marginBottom: '0.25rem' }}>
-                      What happens:
-                    </div>
-                    <p style={{ color: '#e2e8f0', fontSize: '0.88rem', lineHeight: '1.55' }}>
-                      {stepItem.happens}
-                    </p>
-                  </div>
-                </div>
-
-                <div style={{
-                  backgroundColor: '#0f172a',
-                  border: '1px solid #334155',
-                  borderRadius: '6px',
-                  padding: '0.75rem',
-                  marginTop: '0.5rem'
-                }}>
-                  <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#fb923c', fontWeight: 700, letterSpacing: '0.5px', marginBottom: '0.15rem' }}>
-                    Why it matters:
-                  </div>
-                  <div style={{ color: '#cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}>
-                    {stepItem.matters}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Table View of 4-Stage Highway Process */}
-          <div style={{
-            background: '#1e293b',
-            borderRadius: '12px',
-            border: '1px solid #334155',
-            overflow: 'hidden',
-            marginBottom: '1.75rem'
-          }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left',
-                minWidth: '640px'
-              }}>
-                <thead>
-                  <tr style={{
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    borderBottom: '2px solid #ea580c'
-                  }}>
-                    <th style={{ padding: '1rem 1.25rem', fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 700, width: '30%' }}>
-                      Step
-                    </th>
-                    <th style={{ padding: '1rem 1.25rem', fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 700, width: '42%' }}>
-                      What happens
-                    </th>
-                    <th style={{ padding: '1rem 1.25rem', fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 700, width: '28%' }}>
-                      Why it matters
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tollPlazaSteps.map((row, i) => (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom: i < tollPlazaSteps.length - 1 ? '1px solid #334155' : 'none',
-                        backgroundColor: i % 2 === 0 ? '#1e293b' : '#172234'
-                      }}
-                    >
-                      <td style={{ padding: '1rem 1.25rem', fontWeight: 700, color: '#fb923c', fontSize: '0.92rem' }}>
-                        {row.step}
-                      </td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#e2e8f0', fontSize: '0.88rem' }}>
-                        {row.happens}
-                      </td>
-                      <td style={{ padding: '1rem 1.25rem', color: '#cbd5e1', fontSize: '0.88rem' }}>
-                        {row.matters}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Safety Compliance Alert */}
-          <div style={{
-            backgroundColor: '#1e293b',
-            border: '1px solid #ea580c',
-            borderLeft: '5px solid #ea580c',
-            borderRadius: '10px',
-            padding: '1.25rem 1.5rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1rem'
-          }}>
-            <ShieldCheck size={28} color="#ea580c" style={{ flexShrink: 0 }} />
-            <p style={{ color: '#f8fafc', fontSize: '0.95rem', lineHeight: '1.6', margin: 0, fontWeight: 500 }}>
-              Every site follows hot-work permits, fire-watch teams and full fall-arrest rigging. Safety is planned before the first cut, not added afterwards.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          5. INDUSTRIAL SHED FABRICATION & PEB STRUCTURES
-      ══════════════════════════════════════ */}
-      <section style={{
-        padding: '4.5rem 0',
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e2e8f0'
-      }}>
-        <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '3rem',
-            alignItems: 'center'
-          }}>
-
-            {/* Left Column: Text & List */}
-            <div>
-              <span className="section-pill" style={{ marginBottom: '0.5rem', display: 'inline-flex' }}>
-                Clear-Span Heavy Structures
-              </span>
-              <h2 style={{
+              <h3 style={{
                 fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-                fontWeight: 800,
+                fontSize: '1.3rem',
+                fontWeight: 700,
                 color: '#0f172a',
-                lineHeight: 1.15,
-                marginBottom: '1rem'
+                marginBottom: '0.85rem'
               }}>
-                Industrial Shed Fabrication & PEB Structures
-              </h2>
-
-              <p style={{
-                color: '#475569',
-                fontSize: '1.02rem',
-                lineHeight: '1.75',
-                marginBottom: '1.75rem'
-              }}>
-                Good industrial shed fabrication begins with the right frame. A shed for a stone processing unit has different needs than one for grain or textile storage, so we confirm span, height, crane load and roofing before we fabricate anything. Our Falna project, for example, delivered a 45-metre pillar-free span with heavy lattice trusses and anti-corrosion treatment.
+                What We Confirm Before We Start Fabrication
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+                Before any steel is cut, we confirm five things with you: span, height, crane load, roofing type and site conditions. Getting these right at the start avoids costly changes later. Share your drawings or a rough requirement, and we will suggest the most practical structure.
               </p>
-
               <div style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '1.5rem',
-                marginBottom: '1.5rem'
-              }}>
-                <h3 style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '1.05rem',
-                  fontWeight: 800,
-                  color: '#0f172a',
-                  marginBottom: '1rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.5px'
-                }}>
-                  Here is what we usually build:
-                </h3>
-
-                <div style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                  gap: '0.85rem'
-                }}>
-                  {[
-                    'Factory and warehouse roof sheds',
-                    'Pre-engineered building steel columns',
-                    'Heavy truss and purlin frames',
-                    'Agricultural and storage sheds'
-                  ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.55rem',
-                        backgroundColor: '#ffffff',
-                        border: '1px solid #e2e8f0',
-                        borderRadius: '8px',
-                        padding: '0.75rem 0.9rem',
-                        fontSize: '0.88rem',
-                        color: '#0f172a',
-                        fontWeight: 600
-                      }}
-                    >
-                      <CheckCircle2 size={16} color="#ea580c" style={{ flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div style={{
-                padding: '1rem 1.25rem',
                 backgroundColor: '#fff7ed',
                 border: '1px solid #fed7aa',
                 borderRadius: '8px',
+                padding: '0.85rem 1rem',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '0.75rem'
+                flexDirection: 'column',
+                gap: '0.4rem'
               }}>
-                <p style={{
-                  color: '#0f172a',
-                  fontWeight: 700,
-                  fontSize: '0.95rem',
-                  lineHeight: '1.5',
-                  margin: 0
-                }}>
-                  Tell us your span, height and use, and we will suggest the most practical structure.
-                </p>
-                <button
-                  onClick={openQuote}
-                  className="btn-primary"
-                  style={{ padding: '0.55rem 1.15rem', fontSize: '0.88rem' }}
-                >
-                  <Zap size={14} />
-                  <span>Get Suggestion</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column: Visual Industrial Shed Photo */}
-            <div>
-              <div style={{
-                borderRadius: '16px',
-                overflow: 'hidden',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 12px 32px rgba(15,23,42,0.08)'
-              }}>
-                <img
-                  src="/images/structural_shed.jpg"
-                  alt="Industrial Shed Fabrication"
-                  style={{ width: '100%', height: 'auto', maxHeight: '420px', objectFit: 'cover', display: 'block' }}
-                />
-                <div style={{
-                  padding: '1.15rem 1.35rem',
-                  backgroundColor: '#0f172a',
-                  color: '#ffffff',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '0.5rem'
-                }}>
-                  <div>
-                    <div style={{ fontWeight: 800, fontFamily: 'var(--font-heading)', fontSize: '1.05rem', color: '#ea580c' }}>
-                      45-Metre Pillar-Free Span Shed
-                    </div>
-                    <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      High Wind Resistance · Anti-Corrosive Primer · Falna Project
-                    </div>
+                {[
+                  '1. Span (clear pillar-free distance)',
+                  '2. Height (eave height & clearance)',
+                  '3. Crane load (gantry & hoist ratings)',
+                  '4. Roofing type (profiles, sheets & insulation)',
+                  '5. Site conditions (wind zones, soil & layout)'
+                ].map((crit, idx) => (
+                  <div key={idx} style={{ fontSize: '0.84rem', color: '#9a3412', fontWeight: 600 }}>
+                    {crit}
                   </div>
-                  <span style={{
-                    backgroundColor: '#1e293b',
-                    border: '1px solid #334155',
-                    color: '#f8fafc',
-                    padding: '0.25rem 0.65rem',
-                    borderRadius: '4px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700
-                  }}>
-                    Tata Steel Sections
-                  </span>
-                </div>
+                ))}
               </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          6. HEAVY-DUTY EQUIPMENT FLEET
-      ══════════════════════════════════════ */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc' }}>
-        <div className="container">
-          <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
-            <span className="section-pill">Machinery & Deployment</span>
-            <h2 style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-              fontWeight: 800,
-              color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15,
-              marginBottom: '0.75rem'
-            }}>
-              Heavy-Duty Equipment for Structural Steel Fabrication
-            </h2>
-            <p style={{
-              color: '#475569',
-              fontSize: '1.02rem',
-              lineHeight: '1.7'
-            }}>
-              Good equipment lets us finish on time. Everything below is owned and ready for deployment across Rajasthan.
-            </p>
-          </div>
-
-          {/* Equipment Cards Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-            gap: '1.25rem',
-            marginBottom: '2rem'
-          }}>
-            {equipmentList.map((eq, idx) => (
-              <div
-                key={idx}
-                className="spec-item"
-                style={{
-                  padding: '1.4rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  borderRadius: '12px'
-                }}
-              >
-                <div>
-                  <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-start',
-                    gap: '0.5rem',
-                    marginBottom: '0.6rem'
-                  }}>
-                    <div style={{
-                      fontWeight: 800,
-                      fontSize: '1.05rem',
-                      color: '#0f172a',
-                      fontFamily: 'var(--font-heading)'
-                    }}>
-                      {eq.equipment}
-                    </div>
-                    <span className="tech-badge tech-badge-flame" style={{ flexShrink: 0 }}>
-                      {eq.badge}
-                    </span>
-                  </div>
-                  <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: '1.55' }}>
-                    {eq.purpose}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Exact Equipment Table */}
-          <div style={{
-            background: '#ffffff',
-            borderRadius: '12px',
-            border: '1px solid #e2e8f0',
-            overflow: 'hidden',
-            boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
-          }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left',
-                minWidth: '580px'
-              }}>
-                <thead>
-                  <tr style={{
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    borderBottom: '2px solid #ea580c'
-                  }}>
-                    <th style={{ padding: '1rem 1.3rem', fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 800, width: '45%' }}>
-                      Equipment
-                    </th>
-                    <th style={{ padding: '1rem 1.3rem', fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 800, width: '55%' }}>
-                      Purpose
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {equipmentList.map((row, i) => (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom: i < equipmentList.length - 1 ? '1px solid #f1f5f9' : 'none',
-                        backgroundColor: i % 2 === 0 ? '#ffffff' : '#fafafa'
-                      }}
-                    >
-                      <td style={{ padding: '1rem 1.3rem', fontWeight: 700, color: '#0f172a', fontSize: '0.92rem' }}>
-                        {row.equipment}
-                      </td>
-                      <td style={{ padding: '1rem 1.3rem', color: '#475569', fontSize: '0.9rem' }}>
-                        {row.purpose}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════
-          7. REGIONAL CORRIDORS ACROSS RAJASTHAN
-      ══════════════════════════════════════ */}
-      <section style={{
-        padding: '4.5rem 0',
-        backgroundColor: '#ffffff',
-        borderTop: '1px solid #e2e8f0',
-        borderBottom: '1px solid #e2e8f0'
-      }}>
+      {/* ============================================================
+         4. DEMOLITION CONTRACTORS FOR FACTORIES & PLANTS
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
         <div className="container">
           <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-            <span className="section-pill">Service Corridors</span>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Hammer size={13} />
+              Controlled Demolition
+            </span>
+            {/* H2 Tag */}
             <h2 style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
               fontWeight: 800,
               color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15,
-              marginBottom: '0.75rem'
+              lineHeight: 1.2,
+              marginBottom: '1rem'
             }}>
-              Fabrication & Demolition Services Across Rajasthan
+              Demolition Contractors for Factories and Industrial Plants
             </h2>
-            <p style={{
-              color: '#475569',
-              fontSize: '1.02rem',
-              lineHeight: '1.7'
-            }}>
-              Our base is close to Pali and Falna, so local crews reach most industrial areas within about 30 minutes. For larger jobs we travel along the main highway corridors.
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Old steel buildings cannot simply be pulled down. As demolition contractors who work with steel structures every day, we plan each cut, support the load and remove the structure piece by piece. We clear old factory buildings, sheds and heavy plant equipment, and hand the site back ready for the next stage of work.
             </p>
           </div>
 
-          {/* Regional Table with High-End Styling */}
           <div style={{
-            background: '#ffffff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            overflow: 'hidden',
-            boxShadow: '0 6px 20px rgba(15,23,42,0.05)',
-            marginBottom: '2rem'
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
           }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left',
-                minWidth: '580px'
+            {/* H3: Steel Structure Dismantling Contractor */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}>
+              <div>
+                <div style={{
+                  width: '42px', height: '42px',
+                  borderRadius: '9px',
+                  backgroundColor: '#fee2e2',
+                  border: '1px solid #fecaca',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.25rem'
+                }}>
+                  <Hammer size={22} color="#dc2626" />
+                </div>
+                <h3 style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.3rem',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  marginBottom: '0.85rem'
+                }}>
+                  Steel Structure Dismantling Contractor
+                </h3>
+                <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                  As a steel structure dismantling contractor, we handle old factory buildings, industrial sheds and plant equipment. Hydraulic shears and cutters allow fast removal of heavy beams, and our crews take members down in a planned sequence instead of rushing the job.
+                </p>
+              </div>
+              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
+                <span className="tech-badge tech-badge-flame">Hydraulic Shears & Cutters</span>
+                <span className="tech-badge tech-badge-slate" style={{ marginLeft: '0.5rem' }}>Sequential Dismantling</span>
+              </div>
+            </div>
+
+            {/* H3: How We Dismantle Old Steel Structures Safely */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#fef3c7',
+                border: '1px solid #fde68a',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
               }}>
-                <thead>
-                  <tr style={{
-                    backgroundColor: '#0f172a',
-                    color: '#ffffff',
-                    borderBottom: '3px solid #ea580c'
-                  }}>
-                    <th style={{ padding: '1.15rem 1.4rem', fontFamily: 'var(--font-heading)', fontSize: '1rem', fontWeight: 800, width: '32%' }}>
-                      Area
-                    </th>
-                    <th style={{ padding: '1.15rem 1.4rem', fontFamily: 'var(--font-heading)', fontSize: '1rem', fontWeight: 800, width: '68%' }}>
-                      What we usually do there
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {regionalAreas.map((row, i) => (
-                    <tr
-                      key={i}
-                      style={{
-                        borderBottom: i < regionalAreas.length - 1 ? '1px solid #f1f5f9' : 'none',
-                        backgroundColor: i % 2 === 0 ? '#ffffff' : '#fafafa',
-                        transition: 'background-color 0.2s ease'
-                      }}
-                      onMouseEnter={e => e.currentTarget.style.backgroundColor = '#fff7ed'}
-                      onMouseLeave={e => e.currentTarget.style.backgroundColor = (i % 2 === 0 ? '#ffffff' : '#fafafa')}
-                    >
-                      <td style={{
-                        padding: '1.15rem 1.4rem',
-                        fontWeight: 800,
-                        color: '#ea580c',
-                        fontSize: '1.02rem',
-                        fontFamily: 'var(--font-heading)'
-                      }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                          <MapPin size={16} color="#ea580c" />
-                          <span>{row.area}</span>
-                        </div>
-                      </td>
-                      <td style={{
-                        padding: '1.15rem 1.4rem',
-                        color: '#334155',
-                        fontSize: '0.92rem',
-                        lineHeight: '1.5'
-                      }}>
-                        {row.task}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Blueprint Banner for Regional Deployment */}
-          <div style={{
-            backgroundColor: '#0f172a',
-            borderRadius: '12px',
-            padding: '1.75rem 2rem',
-            color: '#f8fafc',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1.25rem'
-          }}>
-            <div>
-              <div style={{ color: '#fb923c', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>
-                Rapid Dispatch Fleet
+                <ShieldCheck size={22} color="#d97706" />
               </div>
-              <div style={{ fontSize: '1.18rem', fontWeight: 800, fontFamily: 'var(--font-heading)', color: '#ffffff', marginTop: '0.2rem' }}>
-                Crews Mobilized for Remote Site Projects & Emergency Demolition
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                How We Dismantle Old Steel Structures Safely
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1rem' }}>
+                Safe demolition depends on planning, which is why experienced demolition contractors follow the same steps on every site:
+              </p>
+              <ol style={{
+                paddingLeft: '1.2rem',
+                margin: '0 0 1rem 0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.5rem',
+                fontSize: '0.9rem',
+                color: '#334155',
+                lineHeight: 1.6
+              }}>
+                <li><strong>Site visit and scope of work</strong>, so everyone agrees on what comes down.</li>
+                <li><strong>Load support with 50-ton crane slings and rigging</strong> before any cutting starts.</li>
+                <li><strong>Planned cutting</strong> with oxy-fuel and plasma torches.</li>
+                <li><strong>Controlled lowering and removal</strong> of members in a safe sequence.</li>
+                <li><strong>Site handover</strong>, cleared and ready for the next stage.</li>
+              </ol>
+              <div style={{
+                backgroundColor: '#f0fdf4',
+                border: '1px solid #bbf7d0',
+                borderRadius: '8px',
+                padding: '0.75rem 1rem',
+                fontSize: '0.85rem',
+                color: '#166534',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem'
+              }}>
+                <ShieldCheck size={16} color="#16a34a" style={{ flexShrink: 0 }} />
+                <span>Hot-work permits, fire-watch teams and full fall-arrest rigging are part of every job.</span>
               </div>
             </div>
-            <button
-              onClick={openQuote}
-              className="btn-primary"
-              style={{ padding: '0.75rem 1.5rem', fontSize: '0.95rem' }}
-            >
-              <Truck size={16} />
-              <span>Dispatch Mobile Crew</span>
-            </button>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════
-          8. OUR FABRICATION & DEMOLITION PROJECTS
-      ══════════════════════════════════════ */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc' }}>
+      {/* ============================================================
+         5. INDUSTRIAL WELDING SERVICES
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #f1f5f9', borderBottom: '1px solid #f1f5f9' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.75rem auto' }}>
-            <span className="section-pill">Case Studies</span>
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Flame size={13} />
+              Welding & Jointing
+            </span>
+            {/* H2 Tag */}
             <h2 style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
               fontWeight: 800,
               color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15
+              lineHeight: 1.2,
+              marginBottom: '1rem'
             }}>
-              Our Fabrication & Demolition Projects
+              Industrial Welding Services
             </h2>
-          </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-            gap: '1.5rem'
-          }}>
-            {projects.map((proj, idx) => (
-              <div
-                key={idx}
-                className="clean-card"
-                style={{
-                  borderRadius: '14px',
-                  backgroundColor: '#ffffff',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  overflow: 'hidden',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 4px 16px rgba(15,23,42,0.06)'
-                }}
-              >
-                <div style={{ height: '210px', position: 'relative', overflow: 'hidden' }}>
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      transition: 'transform 0.4s ease'
-                    }}
-                    onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
-                    onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.7) 100%)'
-                  }} />
-                  <span style={{
-                    position: 'absolute',
-                    top: '0.85rem',
-                    left: '0.85rem',
-                    background: '#ea580c',
-                    color: '#ffffff',
-                    padding: '0.25rem 0.65rem',
-                    borderRadius: '4px',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px'
-                  }}>
-                    {proj.tag}
-                  </span>
-                  <div style={{
-                    position: 'absolute',
-                    bottom: '0.75rem',
-                    left: '0.85rem',
-                    right: '0.85rem'
-                  }}>
-                    <span style={{
-                      backgroundColor: 'rgba(255,255,255,0.92)',
-                      color: '#0f172a',
-                      padding: '0.2rem 0.6rem',
-                      borderRadius: '4px',
-                      fontSize: '0.75rem',
-                      fontWeight: 700
-                    }}>
-                      {proj.stat}
-                    </span>
-                  </div>
-                </div>
-
-                <div style={{ padding: '1.4rem', flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                  <div>
-                    <h3 style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.22rem',
-                      fontWeight: 800,
-                      color: '#0f172a',
-                      marginBottom: '0.65rem',
-                      lineHeight: 1.25
-                    }}>
-                      {proj.title}
-                    </h3>
-                    <p style={{
-                      color: '#475569',
-                      fontSize: '0.9rem',
-                      lineHeight: '1.6'
-                    }}>
-                      {proj.desc}
-                    </p>
-                  </div>
-
-                  <div style={{ paddingTop: '1rem', marginTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
-                    <button
-                      onClick={openQuote}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: '#ea580c',
-                        fontFamily: 'var(--font-heading)',
-                        fontWeight: 700,
-                        fontSize: '0.9rem',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: 0
-                      }}
-                    >
-                      <span>Inquire About Similar Project</span>
-                      <ArrowRight size={14} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════
-          9. WHAT OUR CLIENTS SAY (TESTIMONIALS)
-      ══════════════════════════════════════ */}
-      <section style={{
-        padding: '4.5rem 0',
-        backgroundColor: '#ffffff',
-        borderTop: '1px solid #e2e8f0',
-        borderBottom: '1px solid #e2e8f0'
-      }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.75rem auto' }}>
-            <span className="section-pill">Proven Track Record</span>
-            <h2 style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
-              fontWeight: 800,
-              color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15,
-              marginBottom: '0.75rem'
-            }}>
-              What Our Clients Say About Our Fabrication Work
-            </h2>
-            <p style={{
-              color: '#475569',
-              fontSize: '1.02rem',
-              lineHeight: '1.7'
-            }}>
-              Clients mention three things most often: work finished on schedule, clean welds, and a team that stays safe around live traffic.
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Strong joints decide whether a structure lasts. Our industrial welding services cover beams, pipes, plates and fabricated assemblies, carried out by certified welders using the right process for each job.
             </p>
           </div>
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '1.5rem'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
           }}>
-            {TESTIMONIALS.map((t, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '14px',
-                  padding: '1.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: '0 2px 8px rgba(15,23,42,0.03)',
-                  transition: 'all 0.25s ease'
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = '#fed7aa';
-                  e.currentTarget.style.backgroundColor = '#fffbf7';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = '#e2e8f0';
-                  e.currentTarget.style.backgroundColor = '#f8fafc';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
+            {/* H3: MIG, TIG and Arc Welding for Beams, Pipes and Plates */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#fff7ed',
+                border: '1px solid #fed7aa',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <Flame size={22} color="#ea580c" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                MIG, TIG and Arc Welding for Beams, Pipes and Plates
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                We choose between MIG, TIG and shielded metal arc welding based on the material and its thickness. Our work includes bevelling of thick plates and high-pressure pipe work, with deep and reliable weld joints that hold up under daily load.
+              </p>
+              <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-flame">MIG / TIG / ARC</span>
+                <span className="tech-badge tech-badge-slate">Plate Bevelling</span>
+                <span className="tech-badge tech-badge-slate">High-Pressure Pipes</span>
+              </div>
+            </div>
+
+            {/* H3: On-Site Welding Service for Remote Locations */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <Truck size={22} color="#0284c7" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                On-Site Welding Service for Remote Locations
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                When the structure cannot come to the workshop, we go to it. Our on-site welding service runs on mobile 60 kVA diesel generator vans carrying welding machines, so work continues at remote sites and construction projects. We also handle high-altitude erection and emergency repairs.
+              </p>
+              <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-blue">60 kVA Generator Vans</span>
+                <span className="tech-badge tech-badge-slate">High-Altitude Erection</span>
+                <span className="tech-badge tech-badge-flame">Emergency Repairs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+         6. STEEL DOME FABRICATION
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Compass size={13} />
+              Curved Geometries
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              Steel Dome Fabrication
+            </h2>
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Domes need an accuracy that ordinary fabrication does not. Our steel dome fabrication turns pipes and sections into clean, strong frames that suit both religious and commercial buildings.
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
+          }}>
+            {/* H3: Geodesic and Spherical Domes for Temples, Atriums and Buildings */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#fff7ed',
+                border: '1px solid #fed7aa',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <Compass size={22} color="#ea580c" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                Geodesic and Spherical Domes for Temples, Atriums and Buildings
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                We make geodesic and spherical steel frames used as temple roofs, commercial atriums and architectural skylights. Each dome is planned from your diameter and intended use, so the frame fits the building design.
+              </p>
+              <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-slate">Temple Roofs</span>
+                <span className="tech-badge tech-badge-flame">Commercial Atriums</span>
+                <span className="tech-badge tech-badge-slate">Architectural Skylights</span>
+              </div>
+            </div>
+
+            {/* H3: CNC Bending and Pipe Jointing for Accurate Domes */}
+            <div style={{
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#f1f5f9',
+                border: '1px solid #cbd5e1',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <Wrench size={22} color="#0f172a" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                CNC Bending and Pipe Jointing for Accurate Domes
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                Sections are roll-bent on CNC hydraulic pipe and profile benders to get accurate curves, then joined with careful pipe jointing. This is what gives a dome its clean geometry and strength.
+              </p>
+              <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span className="tech-badge tech-badge-slate">CNC Hydraulic Bending</span>
+                <span className="tech-badge tech-badge-flame">Accurate Curves</span>
+                <span className="tech-badge tech-badge-slate">Precision Pipe Jointing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+         7. WHY BUSINESSES CHOOSE MAHADEV WELD
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #f1f5f9', borderBottom: '1px solid #f1f5f9' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <ShieldCheck size={13} />
+              Trust & Workmanship
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              Why Businesses Choose Mahadev Weld
+            </h2>
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Choosing a fabrication and demolition contractor in Rajasthan comes down to trust, schedule and workmanship. Mahadev Weld is a steel fabrication company with more than 15 years in the field, and clients mention three things most often: work finished on time, clean welds and a crew that stays safe on site.
+            </p>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.75rem'
+          }}>
+            {/* H3: In-House Crew for Cutting, Welding and Erection */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#fff7ed',
+                border: '1px solid #fed7aa',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <ShieldCheck size={22} color="#ea580c" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                In-House Crew for Cutting, Welding and Erection
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                Our crews are fully in-house, so cutting, welding and erection are handled by one team that knows the project from drawing to installation. This keeps communication simple and schedules realistic.
+              </p>
+            </div>
+
+            {/* H3: Generator Vans for Work at Remote Sites */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              padding: '2rem',
+              boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+            }}>
+              <div style={{
+                width: '42px', height: '42px',
+                borderRadius: '9px',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1.25rem'
+              }}>
+                <Truck size={22} color="#0284c7" />
+              </div>
+              <h3 style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: '0.85rem'
+              }}>
+                Generator Vans for Work at Remote Sites
+              </h3>
+              <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                Our 60 kVA generator vans give us our own power wherever the job is. Along with hydraulic shears, 50-ton crane slings and rigging gear, CNC benders and welding machines, we rarely depend on borrowed equipment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+         8. AREAS WE SERVE AROUND PALI AND WESTERN RAJASTHAN
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <MapPin size={13} />
+              Regional Presence
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              Areas We Serve Around Pali and Western Rajasthan
+            </h2>
+            {/* Intro Prose */}
+            <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.75 }}>
+              Our workshop is close to Pali and Falna, so local crews reach most industrial areas in about 30 minutes. For larger jobs we travel along the main highway corridors. As a fabrication and demolition contractor in Rajasthan, we regularly work in these areas:
+            </p>
+          </div>
+
+          {/* Table */}
+          <div style={{
+            borderRadius: '12px',
+            overflow: 'hidden',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 4px 16px rgba(15,23,42,0.04)'
+          }}>
+            <table style={{
+              width: '100%',
+              borderCollapse: 'collapse',
+              textAlign: 'left',
+              fontSize: '0.96rem'
+            }}>
+              <thead>
+                <tr style={{ backgroundColor: '#0f172a', color: '#ffffff' }}>
+                  <th style={{ padding: '1rem 1.5rem', fontFamily: 'var(--font-heading)', fontWeight: 700, width: '35%' }}>
+                    Area
+                  </th>
+                  <th style={{ padding: '1rem 1.5rem', fontFamily: 'var(--font-heading)', fontWeight: 700 }}>
+                    What we usually do there
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { area: 'Pali and Falna', task: 'Workshop base, factory sheds, industrial fabrication' },
+                  { area: 'Bali and Sumerpur', task: 'Warehouse sheds and agricultural steel' },
+                  { area: 'Jodhpur', task: 'Commercial domes and steel structures' },
+                  { area: 'Udaipur and Rajsamand', task: 'Processing plants and crane gantry erection' },
+                  { area: 'Sirohi and Abu Road', task: 'Highway expansion and bridge steelwork' }
+                ].map((row, idx) => (
+                  <tr
+                    key={idx}
+                    style={{
+                      backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
+                      borderBottom: '1px solid #e2e8f0'
+                    }}
+                  >
+                    <td style={{ padding: '1rem 1.5rem', fontWeight: 700, color: '#0f172a' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <MapPin size={15} color="#ea580c" />
+                        {row.area}
+                      </span>
+                    </td>
+                    <td style={{ padding: '1rem 1.5rem', color: '#475569' }}>
+                      {row.task}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+         9. RECENT FABRICATION PROJECTS
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc', borderTop: '1px solid #f1f5f9', borderBottom: '1px solid #f1f5f9' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <Building2 size={13} />
+              Demonstrated Work
+            </span>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
+              fontWeight: 800,
+              color: '#0f172a',
+              lineHeight: 1.2,
+              marginBottom: '1rem'
+            }}>
+              Recent Fabrication Projects
+            </h2>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '2rem'
+          }}>
+            {/* Project 1 */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '14px',
+              overflow: 'hidden',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 8px 24px rgba(15,23,42,0.06)',
+              display: 'flex',
+              flexDirection: 'column'
+            }}>
+              <div style={{ height: '230px', position: 'relative' }}>
+                <img
+                  src="/images/structural_shed.jpg"
+                  alt="45-Metre Pillar-Free Industrial Shed Fabrication, Falna"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{
+                  position: 'absolute', top: '1rem', left: '1rem',
+                  backgroundColor: '#0f172a', color: '#ffffff',
+                  fontSize: '0.75rem', fontWeight: 700, padding: '0.3rem 0.75rem', borderRadius: '6px'
+                }}>
+                  Falna, Pali District
+                </div>
+              </div>
+              <div style={{ padding: '1.75rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '1rem' }}>
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={15} color="#f59e0b" fill="#f59e0b" />
-                    ))}
-                  </div>
-                  <p style={{
-                    color: '#334155',
-                    fontSize: '0.92rem',
-                    lineHeight: '1.7',
-                    fontStyle: 'italic',
-                    marginBottom: '1.5rem'
+                  <h3 style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '1.25rem',
+                    fontWeight: 700,
+                    color: '#0f172a',
+                    marginBottom: '0.85rem',
+                    lineHeight: 1.3
                   }}>
-                    "{t.quote}"
+                    45-Metre Pillar-Free Industrial Shed Fabrication, Falna
+                  </h3>
+                  <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                    A storage shed with a 45-metre pillar-free span, built with heavy lattice trusses, an anti-corrosive primer and a frame designed for high wind resistance.
                   </p>
                 </div>
-
-                <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>
-                  <div style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontWeight: 800,
-                    fontSize: '1.05rem',
-                    color: '#0f172a'
-                  }}>
-                    {t.name}
-                  </div>
-                  <div style={{ fontSize: '0.82rem', color: '#64748b', marginTop: '2px' }}>
-                    {t.role} · {t.location}
-                  </div>
+                <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #f1f5f9', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span className="tech-badge tech-badge-flame">45m Clear Span</span>
+                  <span className="tech-badge tech-badge-slate">Heavy Lattice Trusses</span>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Project 2 */}
+            <div style={{
+              backgroundColor: '#ffffff',
+              borderRadius: '14px',
+              overflow: 'hidden',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 8px 24px rgba(15,23,42,0.06)',
+              display: 'flex',
+              flexDirection: 'column'
+            }}>
+              <div style={{ height: '230px', position: 'relative' }}>
+                <img
+                  src="/images/dome_fabrication.jpg"
+                  alt="18-Metre Geodesic Steel Dome, Jodhpur"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{
+                  position: 'absolute', top: '1rem', left: '1rem',
+                  backgroundColor: '#0f172a', color: '#ffffff',
+                  fontSize: '0.75rem', fontWeight: 700, padding: '0.3rem 0.75rem', borderRadius: '6px'
+                }}>
+                  Jodhpur
+                </div>
+              </div>
+              <div style={{ padding: '1.75rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div>
+                  <h3 style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '1.25rem',
+                    fontWeight: 700,
+                    color: '#0f172a',
+                    marginBottom: '0.85rem',
+                    lineHeight: 1.3
+                  }}>
+                    18-Metre Geodesic Steel Dome, Jodhpur
+                  </h3>
+                  <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.7 }}>
+                    An 18-metre geodesic dome for a commercial complex, made from CNC-bent sections joined with careful pipe jointing.
+                  </p>
+                </div>
+                <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #f1f5f9', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span className="tech-badge tech-badge-flame">18m Geodesic Frame</span>
+                  <span className="tech-badge tech-badge-slate">CNC-Bent Sections</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ══════════════════════════════════════
-          10. FABRICATION & DEMOLITION FAQS
-      ══════════════════════════════════════ */}
-      <section style={{ padding: '4.5rem 0', backgroundColor: '#f8fafc' }}>
-        <div className="container" style={{ maxWidth: '880px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span className="section-pill">Clarifications & Details</span>
+      {/* ============================================================
+         10. FREQUENTLY ASKED QUESTIONS
+         ============================================================ */}
+      <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+            <span className="section-pill" style={{ marginBottom: '0.75rem' }}>
+              <CheckCircle2 size={13} />
+              Clear Answers
+            </span>
+            {/* H2 Tag */}
             <h2 style={{
               fontFamily: 'var(--font-heading)',
-              fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+              fontSize: 'clamp(1.6rem, 3vw, 2.3rem)',
               fontWeight: 800,
               color: '#0f172a',
-              marginTop: '0.5rem',
-              lineHeight: 1.15
+              lineHeight: 1.2,
+              marginBottom: '1rem'
             }}>
-              Fabrication & Demolition FAQs
+              Frequently Asked Questions
             </h2>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {faqs.map((faq, idx) => {
+          <div style={{
+            maxWidth: '900px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1rem'
+          }}>
+            {faqItems.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={idx}
                   style={{
-                    backgroundColor: isOpen ? '#fff7ed' : '#ffffff',
-                    border: isOpen ? '1px solid #fed7aa' : '1px solid #e2e8f0',
-                    borderRadius: '12px',
+                    backgroundColor: isOpen ? '#ffffff' : '#f8fafc',
+                    border: isOpen ? '1px solid #ea580c' : '1px solid #e2e8f0',
+                    borderRadius: '10px',
                     overflow: 'hidden',
-                    boxShadow: '0 2px 8px rgba(15,23,42,0.03)',
-                    transition: 'all 0.22s ease'
+                    transition: 'all 0.2s ease',
+                    boxShadow: isOpen ? '0 4px 16px rgba(234,88,12,0.08)' : 'none'
                   }}
                 >
                   <button
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
                     style={{
                       width: '100%',
-                      padding: '1.2rem 1.4rem',
-                      background: 'none',
-                      border: 'none',
-                      color: isOpen ? '#ea580c' : '#0f172a',
-                      fontSize: '1.02rem',
-                      fontFamily: 'var(--font-heading)',
-                      fontWeight: 700,
-                      textAlign: 'left',
+                      padding: '1.25rem 1.5rem',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      cursor: 'pointer'
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      gap: '1rem'
                     }}
                   >
-                    <span>{faq.q}</span>
+                    {/* H3 Tag for each FAQ Question */}
+                    <h3 style={{
+                      fontFamily: 'var(--font-heading)',
+                      fontSize: '1.08rem',
+                      fontWeight: 700,
+                      color: isOpen ? '#ea580c' : '#0f172a',
+                      margin: 0,
+                      lineHeight: 1.4
+                    }}>
+                      {item.q}
+                    </h3>
                     <ChevronDown
-                      size={20}
-                      color={isOpen ? '#ea580c' : '#94a3b8'}
+                      size={18}
+                      color={isOpen ? '#ea580c' : '#64748b'}
                       style={{
-                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0)',
-                        transition: 'transform 0.25s ease',
-                        flexShrink: 0,
-                        marginLeft: '1rem'
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                        flexShrink: 0
                       }}
                     />
                   </button>
 
                   {isOpen && (
                     <div style={{
-                      padding: '0 1.4rem 1.35rem 1.4rem',
+                      padding: '0 1.5rem 1.25rem 1.5rem',
+                      fontSize: '0.96rem',
                       color: '#475569',
-                      fontSize: '0.94rem',
-                      lineHeight: '1.7',
-                      borderTop: '1px solid #fed7aa',
-                      paddingTop: '0.95rem'
+                      lineHeight: 1.7,
+                      borderTop: '1px solid #f8fafc'
                     }}>
-                      {faq.a}
+                      {item.a}
                     </div>
                   )}
                 </div>
@@ -1770,122 +1211,122 @@ export default function HomeView() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════
-          11. GET A QUOTE (FINAL HEROIC CALLOUT)
-      ══════════════════════════════════════ */}
+      {/* ============================================================
+         11. REQUEST A QUOTE (FINAL CTA)
+         ============================================================ */}
       <section style={{
-        padding: '4.5rem 0',
         backgroundColor: '#0f172a',
-        color: '#f8fafc',
-        textAlign: 'center',
+        color: '#ffffff',
+        padding: '5rem 0',
         position: 'relative',
         overflow: 'hidden'
       }}>
-        {/* Glow backdrop accent */}
         <div style={{
           position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
+          top: '-40%',
+          right: '-10%',
           width: '500px',
-          height: '250px',
-          background: 'radial-gradient(circle, rgba(234,88,12,0.18) 0%, transparent 70%)',
+          height: '500px',
+          background: 'radial-gradient(circle, rgba(234,88,12,0.15) 0%, transparent 70%)',
+          borderRadius: '50%',
           pointerEvents: 'none'
         }} />
 
-        <div className="container" style={{ maxWidth: '840px', position: 'relative' }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-            color: '#fb923c',
-            fontSize: '0.82rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '1.5px',
-            marginBottom: '1rem'
-          }}>
-            <Zap size={15} />
-            <span>Direct Engineering Desk</span>
-          </div>
+        <div className="container" style={{ position: 'relative' }}>
+          <div style={{ maxWidth: '820px', margin: '0 auto', textAlign: 'center' }}>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              backgroundColor: 'rgba(234,88,12,0.15)',
+              border: '1px solid rgba(234,88,12,0.35)',
+              borderRadius: '50px',
+              padding: '0.35rem 0.9rem',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: '#fb923c',
+              marginBottom: '1.25rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.5px'
+            }}>
+              <Zap size={14} />
+              <span>Get Your Estimate</span>
+            </div>
 
-          <h2 style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(2rem, 4.2vw, 3rem)',
-            fontWeight: 800,
-            color: '#ffffff',
-            lineHeight: 1.15,
-            marginBottom: '1.15rem'
-          }}>
-            Get a Quote from a Trusted Fabrication & Demolition Contractor
-          </h2>
+            {/* H2 Tag */}
+            <h2 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)',
+              fontWeight: 800,
+              color: '#ffffff',
+              lineHeight: 1.2,
+              marginBottom: '1.25rem'
+            }}>
+              Request a Quote for Your Fabrication or Demolition Project
+            </h2>
 
-          <p style={{
-            color: '#94a3b8',
-            fontSize: '1.05rem',
-            lineHeight: '1.75',
-            marginBottom: '2.25rem',
-            maxWidth: '720px',
-            margin: '0 auto 2.25rem auto'
-          }}>
-            Planning a shed, dome, toll plaza job or demolition? Call +91 76651 25621 or +91 70737 39837, or request a quote online. Our engineering team will inspect the site, review your drawings and give you an accurate estimate.
-          </p>
+            {/* Prose */}
+            <p style={{
+              fontSize: '1.05rem',
+              color: '#94a3b8',
+              lineHeight: 1.75,
+              marginBottom: '2.25rem'
+            }}>
+              Planning a shed, dome, welding job or demolition? Mahadev Weld is a fabrication and demolition contractor in Rajasthan that will inspect your site, review your drawings and give you an accurate estimate. If you are comparing demolition contractors, ask us for a site visit first and judge the plan yourself.
+            </p>
 
-          <div style={{
-            display: 'flex',
-            gap: '1rem',
-            justifyContent: 'center',
-            flexWrap: 'wrap'
-          }}>
-            <button
-              onClick={openQuote}
-              className="btn-primary"
-              style={{ padding: '0.95rem 2rem', fontSize: '1.02rem' }}
-            >
-              <Zap size={17} />
-              <span>Request a Quote Online</span>
-            </button>
-            <a
-              href="tel:+917665125621"
-              className="btn-outline"
-              style={{
-                padding: '0.95rem 1.75rem',
-                fontSize: '1rem',
-                color: '#ffffff',
-                borderColor: '#334155'
-              }}
-            >
-              <Phone size={16} color="#ea580c" />
-              <span>Call: +91 76651 25621</span>
-            </a>
-            <a
-              href="tel:+917073739837"
-              className="btn-outline"
-              style={{
-                padding: '0.95rem 1.75rem',
-                fontSize: '1rem',
-                color: '#ffffff',
-                borderColor: '#334155'
-              }}
-            >
-              <Phone size={16} color="#38bdf8" />
-              <span>Call: +91 70737 39837</span>
-            </a>
-          </div>
+            {/* Action Buttons */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
+              <button
+                onClick={openQuote}
+                className="btn-primary"
+                style={{ padding: '0.85rem 1.8rem', fontSize: '1.02rem' }}
+              >
+                <Zap size={18} />
+                <span>Request a Detailed Quote</span>
+              </button>
+              <a
+                href={`tel:${COMPANY_INFO.contact.phonePrimary}`}
+                className="btn-outline"
+                style={{
+                  padding: '0.85rem 1.6rem',
+                  fontSize: '1.02rem',
+                  color: '#ffffff',
+                  borderColor: '#334155'
+                }}
+              >
+                <Phone size={18} color="#ea580c" />
+                <span>Call {COMPANY_INFO.contact.phonePrimary}</span>
+              </a>
+            </div>
 
-          <div style={{
-            marginTop: '2.5rem',
-            paddingTop: '1.5rem',
-            borderTop: '1px solid #1e293b',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: '0.45rem',
-            color: '#64748b',
-            fontSize: '0.85rem'
-          }}>
-            <MapPin size={14} color="#ea580c" />
-            <span>Mahadev Weld, Bali–Falna Road, Near Devshri Hotel, Santosh Dhaba, Khudala 306116</span>
+            {/* Contact Details Card */}
+            <div style={{
+              backgroundColor: '#1e293b',
+              border: '1px solid #334155',
+              borderRadius: '12px',
+              padding: '1.25rem 1.5rem',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1.5rem',
+              fontSize: '0.88rem',
+              color: '#94a3b8'
+            }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <MapPin size={15} color="#ea580c" />
+                <span>Workshop: Bali–Falna Road, Khudala, Pali 306116</span>
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Phone size={15} color="#38bdf8" />
+                <span>Secondary: {COMPANY_INFO.contact.phoneSecondary}</span>
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <ShieldCheck size={15} color="#22c35e" />
+                <span>Free On-Site Inspection & Drawings Review</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
