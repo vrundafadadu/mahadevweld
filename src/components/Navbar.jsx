@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { COMPANY_INFO } from '../data/companyData';
 import { useModal } from '../context/ModalContext';
-import { 
+import {
   Phone, MapPin, Menu, X, ChevronRight, ShieldCheck, Zap
 } from 'lucide-react';
 
@@ -27,11 +27,11 @@ export default function Navbar() {
   }, [pathname]);
 
   const navItems = [
-    { href: '/',         label: 'Home' },
-    { href: '/about',    label: 'About' },
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
     { href: '/projects', label: 'Projects' },
-    { href: '/contact',  label: 'Contact' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   return (
@@ -57,10 +57,7 @@ export default function Navbar() {
               <MapPin size={11} color="#ea580c" />
               Bali Falna Road, Near Devshri Hotel, Santosh Dhaba, Khudala 306116
             </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <ShieldCheck size={11} color="#22d3ee" />
-              Toll Plaza & Demolition Specialists
-            </span>
+
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
             <a

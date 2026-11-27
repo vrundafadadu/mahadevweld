@@ -29,22 +29,22 @@ export const SERVICES_LIST = [
   {
     id: "demolition-work",
     title: "Demolition Work",
-    subtitle: "Heavy Commercial & Industrial Demolition",
-    shortDesc: "Controlled dismantling of commercial steel buildings, old toll plaza canopies, factory structures, and heavy industrial plant equipment with zero-accident safety records.",
+    subtitle: "Industrial, Factory & Old Building Demolition",
+    shortDesc: "Industrial demolition services, factory demolition, old building demolition, and steel structure dismantling across Rajasthan.",
     image: "/images/demolition_work.jpg",
     icon: "Flame",
     features: [
-      "Toll Plaza Structural Dismantling",
-      "Factory & Industrial Building Clearing",
-      "Steel Structure Oxygen/Plasma Cutting",
-      "Controlled Mechanical & Hydraulic Demolition",
-      "Site Scrap Reclamation & Metal Recycling Support"
+      "Industrial & Factory Demolition Services",
+      "Steel Structure Dismantling Contractor",
+      "Old Building & Controlled Demolition",
+      "50-Ton Crane Slings & Load Support",
+      "Demolition Debris Removal & Scrap Handling"
     ],
-    detailedDescription: "Demolition of heavy industrial structures requires high precision and strict adherence to structural mechanics. At Mahadev Weld, we specialize in high-hazard demolition including active and decommissioned Toll Plazas on national and state highways. Our crew handles torch-cutting, high-altitude steel rigging, and heavy excavator dismantling without compromising site safety.",
+    detailedDescription: "Mahadev Weld provides demolition services in Rajasthan from our own workshop at Khudala in Pali district. We have done heavy steel work for over 15 years, so we know how a structure holds itself up. That is what tells us where to cut first, and what to leave standing until last.",
     specs: [
-      { key: "Target Structures", val: "Toll Plazas, Steel Warehouses, Pipe Racks, Factory Roofs" },
-      { key: "Equipment Used", val: "Hydraulic Shears, Oxygen-Acetylene Cutters, Plasma Torch, Crane Rigging" },
-      { key: "Safety Standard", val: "IS Code Compliant Controlled Demolition & Structural Bracing" }
+      { key: "Target Structures", val: "Old Plants, Factory Sheds, PEB Buildings, Machine Foundations" },
+      { key: "Equipment Used", val: "Hydraulic Shears, 50-Ton Crane Slings, Oxy-Fuel & Plasma Torches, 60 kVA Gensets" },
+      { key: "Safety Compliance", val: "Hot-Work Permits, Fire-Watch Personnel, Full Fall-Arrest Rigging" }
     ]
   },
   {
