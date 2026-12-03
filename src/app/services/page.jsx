@@ -526,7 +526,7 @@ export default function ServicesPage() {
             Our Professional <span style={{ color: '#ea580c' }}>Services</span>
           </h1>
           <p style={{ color: '#64748b', fontSize: '1rem', maxWidth: '640px', margin: '0 auto', lineHeight: '1.65' }}>
-            Specializing in demolition work, industrial fabrication, structural sheds, domes, toll plazas, and customized metal works in Rajasthan.
+            Specializing in demolition work, structural sheds, steel domes, welding, industrial fabrication, custom steel structures, and on-site installation in Rajasthan.
           </p>
         </div>
       </section>
@@ -3131,7 +3131,7 @@ export default function ServicesPage() {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.7rem, 3vw, 2.2rem)', fontWeight: 800, color: '#0f172a' }}>
-              All <span style={{ color: '#ea580c' }}>8 Core Services</span>
+              All <span style={{ color: '#ea580c' }}>{SERVICES_LIST.length} Core Services</span>
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>

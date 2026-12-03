@@ -132,27 +132,6 @@ export const SERVICES_LIST = [
     ]
   },
   {
-    id: "toll-plaza-work",
-    title: "Toll Plaza Work",
-    subtitle: "Canopy Fabrication, Lane Framing & Demolition",
-    shortDesc: "Turnkey fabrication, maintenance, expansion, and dismantling of highway Toll Plazas, booth shelters, canopy steel trusses, and height barriers.",
-    image: "/images/toll_plaza_work.jpg",
-    icon: "ShieldAlert",
-    features: [
-      "High-Span Highway Toll Canopy Steelwork",
-      "Toll Collection Booth Framing & Security Steel",
-      "Height Clearance Barrier Gates & Gantry Frames",
-      "Emergency Highway Crash Barrier Repair & Welding",
-      "Active Lane Demolition & Fast-Track Upgrades"
-    ],
-    detailedDescription: "Toll Plaza projects demand zero-delay execution because highway traffic flow cannot be interrupted. Mahadev Weld possesses specialized experience executing Toll Plaza demolition and canopy fabrication under tight timelines and strict NHAI/State highway safety guidelines.",
-    specs: [
-      { key: "Specialization", val: "Highway Toll Canopies, FASTag Gantries, Booth Housing" },
-      { key: "Execution Speed", val: "Fast-Track Night Operations for Minimum Highway Disruption" },
-      { key: "Coverage", val: "Rajasthan, Gujarat, Madhya Pradesh & Regional Corridors" }
-    ]
-  },
-  {
     id: "customized-steel-structures",
     title: "Custom Steel Structures",
     subtitle: "MS Grills, Gates & Staircases",

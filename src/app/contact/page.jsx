@@ -300,14 +300,13 @@ export default function ContactPage() {
                         fontSize: '1rem'
                       }}
                     >
-                      <option value="Demolition Work">Demolition Work (Toll Plaza / Commercial)</option>
+                      <option value="Demolition Work">Demolition Work (Industrial / Old Building)</option>
                       <option value="Structural Shed Fabrication">Structural Shed Fabrication (PEB / Warehouse)</option>
                       <option value="Dome Fabrication">Dome Fabrication (Geodesic / Spherical)</option>
-                      <option value="Welding & Metal Fabrication">Welding & Heavy Steel Fabrication</option>
-                      <option value="Industrial Fabrication Work">Industrial Fabrication & Support Structures</option>
-                      <option value="Toll Plaza Work">Toll Plaza Work & Canopy Steelwork</option>
-                      <option value="Customized Steel Structures">Customized Steel Gates & Railings</option>
-                      <option value="On-Site Fabrication & Installation">On-Site Mobile Welding Team</option>
+                      <option value="Welding & Metal Fabrication">Welding & Metal Fabrication (MIG / TIG / Arc)</option>
+                      <option value="Industrial Fabrication Work">Industrial Fabrication Work (Plant Steel)</option>
+                      <option value="Custom Steel Structures">Custom Steel Structures (Gates / Grills / Stairs)</option>
+                      <option value="On-Site Fabrication & Installation">On-Site Fabrication & Installation</option>
                     </select>
                   </div>
 
