@@ -50,85 +50,85 @@ export const SERVICES_LIST = [
   {
     id: "structural-shed-fabrication",
     title: "Structural Shed Fabrication",
-    subtitle: "PEB & Heavy Steel Warehouse Sheds",
-    shortDesc: "Engineering, fabrication, and erection of high-durability industrial sheds, factory roofs, warehouse structural frames, and heavy trusses engineered for harsh climates.",
+    subtitle: "Structural Sheds for Factories & Warehouses",
+    shortDesc: "Shed fabrication work in Rajasthan for factories, warehouses, pillar-free spans, roofing frames, and agricultural storage sheds.",
     image: "/images/structural_shed.jpg",
     icon: "Warehouse",
     features: [
-      "Industrial Factory & Warehouse Roof Sheds",
-      "Pre-Engineered Building (PEB) Steel Columns",
-      "Heavy Truss & Purlin Fabrication",
-      "Corrugated & Color Coated Sheet Installation",
-      "Wind & Load Bearing Tested Framing"
+      "Factory & Warehouse Shed Construction",
+      "Pillar Free Shed Fabrication (Up to 45m)",
+      "Roofing Shed Fabrication Work & Purlins",
+      "Agricultural and Storage Sheds",
+      "Workshop Fabrication & On-Site Erection"
     ],
-    detailedDescription: "Our structural sheds are custom engineered to handle wind loads, heavy crane rail loads, and temperature expansions. We fabricate heavy tubular and I-beam structural members in our workshop and erect them on site with high alignment accuracy, delivering long lifespan and zero structural sagging.",
+    detailedDescription: "Mahadev Weld takes up shed fabrication work from our own workshop at Khudala in Pali district, backed by more than 15 years of heavy steel work. Every shed is made to your drawings and loads, fabricated in our yard and erected on your site.",
     specs: [
-      { key: "Span Capacity", val: "Up to 60 Meters Clear Span Without Center Pillar" },
-      { key: "Materials Used", val: "Tata Structura / JSPL Heavy Steel Beams & Tubular Sections" },
-      { key: "Corrosion Protection", val: "Zinc-Rich Epoxy Primer & Industrial Polyurethane Paint" }
+      { key: "Proven Clear Span", val: "45-Metre Pillar-Free Industrial Shed (Falna)" },
+      { key: "Materials Used", val: "Quality Structural Sections including Tata Steel Sections" },
+      { key: "Surface & Erection", val: "Anti-Corrosive Primer, Full Safety Rigging & 60 kVA Power" }
     ]
   },
   {
     id: "dome-fabrication",
     title: "Dome Fabrication",
-    subtitle: "Architectural & Industrial Steel Domes",
-    shortDesc: "Specialized design and fabrication of complex steel domes, geodesic spherical frames, temple decorative steel roofs, and architectural light wells.",
+    subtitle: "Steel Geodesic & Spherical Domes",
+    shortDesc: "Geodesic dome manufacturer in India crafting steel dome frames for temples, commercial atriums, and architectural skylights.",
     image: "/images/dome_fabrication.jpg",
     icon: "Compass",
     features: [
-      "Geodesic & Spherical Metal Domes",
-      "Temple Roof Steel Domes",
-      "Commercial Atrium & Sky Dome Structures",
-      "Curved Pipe Bending & Precision Node Welding",
-      "Weather-proof Cladding Integration"
+      "Geodesic & Spherical Steel Domes",
+      "Steel Dome for Temple & Prayer Halls",
+      "Atrium Dome Roof & Skylight Frames",
+      "CNC Hydraulic Pipe & Profile Bending",
+      "Precision Pipe Jointing & Site Erection"
     ],
-    detailedDescription: "Dome fabrication requires advanced geometric precision and complex pipe bending capabilities. Mahadev Weld has earned a reputation across Rajasthan for crafting stunning architectural domes and strong structural steel cupolas that stand as engineering landmarks.",
+    detailedDescription: "Mahadev Weld is a geodesic dome manufacturer in India working from our workshop at Khudala in Pali district. We turn steel pipes and sections into accurate geodesic and spherical dome frames for temples, commercial atriums, and architectural skylights.",
     specs: [
-      { key: "Dome Types", val: "Geodesic, Monolithic Curved Truss, Segmental Ribbon Domes" },
-      { key: "Bending Precision", val: "CNC Hydraulic Pipe & Section Bending" },
-      { key: "Customization", val: "Stainless Steel, Mild Steel & Polycarbonate / Metal Cladding" }
+      { key: "Featured Build", val: "18-Metre Geodesic Dome for Commercial Complex, Jodhpur" },
+      { key: "Bending Accuracy", val: "CNC Hydraulic Pipe & Profile Benders" },
+      { key: "Dome Formats", val: "Geodesic Space Frame Domes, Spherical Domes & Skylights" }
     ]
   },
   {
     id: "welding-metal-fabrication",
     title: "Welding & Metal Fabrication",
-    subtitle: "MIG, TIG & High-Strength Arc Welding",
-    shortDesc: "Heavy-duty structural welding, certified jointing, pipe welding, and high-tensile steel fabrication services performed by master certified welders.",
+    subtitle: "MIG, TIG & Arc Welding in Pali, Rajasthan",
+    shortDesc: "Welding and fabrication services by certified welders for beams, pipes, plates up to 100 mm, and custom assemblies.",
     image: "/images/hero_welding.jpg",
     icon: "Wrench",
     features: [
-      "High-Pressure Pipe & Beam Welding",
-      "MIG (GMAW), TIG (GTAW) & Shielded Metal Arc Welding",
-      "Structural Plate Fabrication & Beveling",
-      "Radiography & Ultrasound Grade Welds",
-      "Heavy Machinery Frame Repairs"
+      "Heavy-Duty Structural & Truss Welding",
+      "High-Pressure Pipe Welding Services",
+      "Plate Welding & Plate Bevelling (Up to 100 mm)",
+      "MIG, TIG & Shielded Metal Arc Welding",
+      "60 kVA Mobile Generator Vans for Site Work"
     ],
-    detailedDescription: "Every weld joint crafted by Mahadev Weld undergoes stringent quality checks to guarantee load integrity. From heavy I-beam butt welds to precision stainless steel TIG joints, we maintain superior weld penetration and clean seam aesthetics.",
+    detailedDescription: "Mahadev Weld provides welding and fabrication services from our own workshop at Khudala in Pali district, with more than 15 years of heavy steel work behind it. Our certified welders work on beams, pipes, plates, and fabricated assemblies both in our yard and on site.",
     specs: [
-      { key: "Welding Processes", val: "SMAW, MIG / MAG, TIG Welding" },
-      { key: "Steel Grades", val: "IS 2062 Grade E250/E350, MS, SS 304/316" },
-      { key: "Quality Testing", val: "Dye Penetrant (DP) Testing & Visual Inspection" }
+      { key: "Welding Processes", val: "MIG, TIG & Shielded Metal Arc Welding" },
+      { key: "Cutting & Bevelling", val: "Oxy-Acetylene & Plasma Torches (Plates up to 100 mm)" },
+      { key: "Working Hours", val: "Mon–Sat: 8 AM – 8 PM (24/7 Highway Emergency Repairs)" }
     ]
   },
   {
     id: "industrial-fabrication-work",
     title: "Industrial Fabrication Work",
-    subtitle: "Custom Plant Machinery & Support Structures",
-    shortDesc: "Fabrication of heavy industrial platforms, pipe racks, storage hoppers, conveyor frames, staircase towers, and custom plant steelworks.",
+    subtitle: "Plant Steel Made to Your Drawings",
+    shortDesc: "Industrial fabrication work in Rajasthan for pipe racks, conveyor frames, platforms, staircase towers, hoppers, silos, and machinery base frames.",
     image: "/images/custom_metal_work.jpg",
     icon: "Factory",
     features: [
-      "Heavy Machinery Base Frames & Supports",
-      "Industrial Walkways, Catwalks & Safety Handrails",
-      "Storage Silos, Hoppers & Bins",
-      "Conveyor Belt Framing Structures",
-      "Custom Plant Ducting & Pipe Bridges"
+      "Pipe Rack & Conveyor Frame Fabrication",
+      "Working Platforms, Walkways, Catwalks & Handrails",
+      "Staircase Towers & Industrial Staircases",
+      "Storage Hoppers & Silo Fabrication",
+      "Machinery Base Frames (Plates up to 100 mm)"
     ],
-    detailedDescription: "We partner with manufacturing units, chemical processors, and heavy industrial facilities to provide custom steel component fabrication built strictly according to engineering drawings and isometric specs.",
+    detailedDescription: "Mahadev Weld takes up industrial fabrication work for plants, mills and processing units from our workshop at Khudala in Pali district. Backed by over 15 years of heavy steel work, everything we make is built to your drawings.",
     specs: [
-      { key: "Applications", val: "Factories, Processing Plants, Crushing Units" },
-      { key: "Load Capacity", val: "Custom Designed Heavy Tonnage Capacity" },
-      { key: "Surface Finish", val: "Hot-Dip Galvanized or Red Oxide Epoxy Coating" }
+      { key: "Applications", val: "Plants, Mills, Stone Processing Units & Warehouses" },
+      { key: "Cutting & Sections", val: "Plates up to 100 mm & Quality Sections (incl. Tata Steel)" },
+      { key: "Execution", val: "Workshop Alignment Checks & In-House Site Installation" }
     ]
   },
   {
@@ -154,44 +154,44 @@ export const SERVICES_LIST = [
   },
   {
     id: "customized-steel-structures",
-    title: "Customized Steel Structures",
-    subtitle: "Bespoke Architectural & Commercial Metalworks",
-    shortDesc: "Tailored fabrication of ornamental gates, spiral staircases, heavy security railings, custom building facades, and decorative metal features.",
+    title: "Custom Steel Structures",
+    subtitle: "MS Grills, Gates & Staircases",
+    shortDesc: "Custom steel structures in Rajasthan: heavy MS work, MS grill work, steel gates, spiral staircases, railings, rolling shutters, and metal jali.",
     image: "/images/custom_metal_work.jpg",
     icon: "Sparkles",
     features: [
-      "Heavy Commercial Entrance Gates & Rolling Shutters",
-      "Spiral & Straight Industrial Steel Staircases",
-      "Custom Facade Steelwork & Decorative Screens",
-      "Perimeter Security Railings & Fencing",
-      "Architectural Metal Pergolas & Canopies"
+      "Steel Gates & Rolling Shutters",
+      "MS Grills, Security Grills & Heavy MS Work",
+      "Spiral Staircases & Heavy Railings",
+      "Facade Screens & Metal Jali Design",
+      "Workshop Primer Finish & Site Installation"
     ],
-    detailedDescription: "Combining artistic design with robust structural strength, our custom steel structures add distinct character and longevity to commercial hotels, resorts, private estates, and industrial complexes.",
+    detailedDescription: "Mahadev Weld makes custom steel structures from its own workshop at Khudala in Pali district. Backed by over 15 years of heavy steel work, we build gates, grills, staircases, railings, shutters, and facade screens to your measurements and design.",
     specs: [
-      { key: "Design Options", val: "Laser-Cut Patterns, Curved Tubular Railings, Heavy Plate Gates" },
-      { key: "Finishes", val: "Powder Coated, Metallic Finish, Galvanized" },
-      { key: "Customization", val: "100% Tailored to Architect Drawings" }
+      { key: "Custom Range", val: "Steel Gates, MS Grills, Spiral Staircases, Railings, Rolling Shutters" },
+      { key: "Protection", val: "Anti-Corrosive Primer & Custom Top Paint Finishes" },
+      { key: "Workflow", val: "From Drawings, Sketches or Photos to On-Site Installation" }
     ]
   },
   {
     id: "on-site-fabrication-installation",
     title: "On-Site Fabrication & Installation",
-    subtitle: "Mobile Welding Crews & Emergency Site Service",
-    shortDesc: "Fully equipped mobile welding units and skilled crews dispatched directly to your construction or industrial site across Rajasthan for fast on-site erection and repairs.",
+    subtitle: "Steel Erection & Mobile Welding in Rajasthan",
+    shortDesc: "On site fabrication and installation across Rajasthan with 60 kVA generator vans, 50-ton crane rigging, steel structure erection, and 24/7 emergency welding repair.",
     image: "/images/hero_welding.jpg",
     icon: "Truck",
     features: [
-      "Mobile Diesel Generator & Welding Machine Rigs",
-      "On-Site High Altitude Structural Steel Erection",
-      "Emergency Structural Repair & Joint Reinforcement",
-      "24/7 Rapid Response Crew for Critical Failures",
-      "On-Site Cutting, Alignment & Crane Handling"
+      "Steel Structure & Crane Gantry Erection",
+      "High Altitude & Bridge Steel Erection",
+      "60 kVA Diesel Generator Mobile Welding Vans",
+      "24/7 Highway & Plant Emergency Welding Repair",
+      "Hot-Work Permits, Fire-Watch & Fall-Arrest Rigging"
     ],
-    detailedDescription: "Why move heavy steel back and forth when our mobile unit brings high-performance welding tools and skilled certified fabricators directly to your project location?",
+    detailedDescription: "Mahadev Weld carries out on site fabrication and installation across Rajasthan, working from our workshop at Khudala in Pali district. Backed by over 15 years of heavy steel work, our in-house crews bring our own machines, 60 kVA power vans, and rigging directly to your site.",
     specs: [
-      { key: "Mobility", val: "Self-Powered Mobile Welding Rigs" },
-      { key: "Response Time", val: "Rapid Dispatch Across Pali, Jodhpur, Udaipur, Sirohi & Rajasthan" },
-      { key: "Team Strength", val: "Qualified Welders, Fitters & Riggers" }
+      { key: "Mobile Power & Gear", val: "60 kVA Diesel Generator Vans, Welding Machines & 50-Ton Slings" },
+      { key: "Regional Coverage", val: "Pali, Falna, Udaipur, Rajsamand, Sirohi, Abu Road & Rajasthan" },
+      { key: "Safety Protocol", val: "Hot-Work Permits, Fire-Watch & Full Fall-Arrest Rigging" }
     ]
   }
 ];
